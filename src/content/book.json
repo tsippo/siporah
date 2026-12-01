@@ -1,17 +1,17 @@
 {
-  "authorPhoto": null,
+  "authorPhoto": "/images/author/authorPhoto.jpg",
   "editions": {
     "nl": {
-      "url": "https://www.amazon.nl",
       "title": "Tsippo – Het eigenwijze kompas",
       "author": "Mickey ten Have",
-      "cover": "/images/covers/nl/cover.jpg"
+      "url": "https://www.amazon.com",
+      "cover": "/images/covers/nl/editions/nl/cover.png"
     },
     "en": {
-      "url": "https://www.amazon.com",
       "title": "Tsippo – The wayward compass",
       "author": "Mickey ten Have",
-      "cover": "/images/covers/en/cover.jpg"
+      "url": "https://www.amazon.com",
+      "cover": "/images/covers/en/editions/en/cover.jpg"
     }
   }
 }
