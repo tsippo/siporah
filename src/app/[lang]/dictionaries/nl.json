@@ -132,7 +132,7 @@
   "book": {
     "eyebrow": "Het boek",
     "title": "Stap in en reis mee!",
-    "text": "Alle avonturen van Tsippo in één vrolijk prentenboek, vol kleurrijke tekeningen van over de hele wereld. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "text": "Camera mee, rode rugzak om: Tsippo gaat eropuit. \nHij ontdekt nieuwe plekken, beleeft onverwachte ontmoetingen en ontdekt verrassende verhalen over geschiedenis, kunst en cultuur. Hij proeft nieuwe smaken uit allerlei landen.\nGa je mee?",
     "coverAlt": "Omslag van het boek Tsippo ontdekt de wereld",
     "pass": "Instapkaart",
     "airline": "Tsippo Air",
@@ -145,7 +145,7 @@
     "gateLabel": "Gate",
     "gate": "Amazon",
     "seatLabel": "Stoel",
-    "seat": "Op schoot",
+    "seat": "Bij het raam!",
     "cta": "Koop het boek",
     "gift": "Ook leuk als cadeau!",
     "newTab": "opent Amazon in een nieuw tabblad",
@@ -164,7 +164,6 @@
       "nl": {
         "language": "Nederlands",
         "edition": "Nederlandse uitgave",
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
         "cta": "Koop op Amazon.nl",
         "coverAlt": "Omslag van de Nederlandse uitgave"
       },
