@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tsippo explores the world",
-    "description": "Join Tsippo on an adventure: camera on, red backpack on, all around the world."
+    "description": "As winter approaches, Tsippo and his family set off from northern Europe, heading south. Tsippo loves taking photographs and is always curious and eager to learn. Along the way, he discovers a wayward compass that leads him on a series of fascinating detours through thirteen countries before he is finally reunited with his family in Morocco."
   },
   "nav": {
     "adventures": "The adventures",
@@ -31,18 +31,18 @@
         "caption": "London",
         "greeting": "Greetings from London!",
         "text": "From the top of the red double-decker I can see all of London. Look, there's Big Ben!",
-        "alt": "Tsippo and a boy on top of a red London double-decker bus"
+        "alt": "Tsippo and Kevin on top of a red London double-decker bus"
       },
       "amsterdam": {
-        "caption": "Amsterdam, with Mike",
-        "greeting": "Greetings from Amsterdam!",
-        "text": "At first Mike the cat didn't want to come. But now he thinks cycling along the canals is quite fun!",
+        "caption": "Denmark",
+        "greeting": "Greetings from Kopenhagen!",
+        "text": "Mike and I met a mermaid and cycled through Copenhagen.",
         "alt": "Tsippo rides a blue bicycle with Mike the cat in the basket"
       },
       "norway": {
-        "caption": "Norway",
-        "greeting": "Greetings from Norway!",
-        "text": "I'm sailing the fjords with a real Viking. What big waves!",
+        "caption": "Sweden",
+        "greeting": "Greetings from Stockholm!",
+        "text": "Alpha and I stood aboard a real Viking ship!",
         "alt": "Tsippo and a Viking on a ship with a dragon head"
       },
       "vienna": {
@@ -54,8 +54,8 @@
       "rome": {
         "caption": "Rome, with Matteo",
         "greeting": "Greetings from Rome!",
-        "text": "Helmets on, off we go! I zoom past the Colosseum on Matteo's Vespa.",
-        "alt": "Tsippo and Matteo wearing helmets on a red Vespa"
+        "text": "Helmets on, off we go! I zoom past the Colosseum on Matteo's scooter.",
+        "alt": "Tsippo and Matteo wearing helmets on a red scooter"
       },
       "spain": {
         "caption": "Spain, with Carmen",
@@ -66,41 +66,39 @@
       "skater": {
         "caption": "Somewhere on the way",
         "greeting": "Greetings from the road!",
-        "text": "Where are we? No idea! But skateboarding with my friend is super fast.",
+        "text": "In Berlin, Mila took me for a ride on her skateboard. We went super fast!",
         "alt": "Tsippo and a girl with braids riding a skateboard together"
       }
     },
     "mapAlt": "A painted map of Europe with famous buildings such as Big Ben, the Eiffel Tower and the Colosseum",
     "stops": {
-      "norway": "Norway",
-      "denmark": "Denmark",
+      "norway": "Stockholm",
+      "denmark": "Kopenhagen",
       "amsterdam": "Amsterdam",
       "london": "London",
       "berlin": "Berlin",
       "vienna": "Vienna",
-      "budapest": "Budapest, Hungary",
-      "greece": "Greece",
+      "budapest": "Budapest",
+      "greece": "Athens",
       "rome": "Rome",
-      "switzerland": "Switzerland",
+      "switzerland": "the Apls",
       "paris": "Paris",
-      "portugal": "Portugal",
-      "sevilla": "Seville, Spain",
+      "portugal": "Lisbon",
+      "sevilla": "Seville",
       "tarifa": "Tarifa",
-      "merjaZerga": "Merja Zerga, Morocco"
+      "merjaZerga": "Merja Zerga"
     }
   },
   "about": {
     "metaTitle": "Who am I? | Tsippo",
     "eyebrow": "Who am I?",
     "title": "Hello, I'm Mickey ten Have",
-    "lead": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. I write and draw Tsippo's adventures.",
+    "lead": "Hello, I'm Mickey and I live in amsterdam.",
     "photoPlaceholder": "Photo of the author",
     "photoAlt": "Portrait of the author",
     "photoCaption": "Lorem ipsum, 2026",
     "body": [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris."
+      "\nI'm Mickey, and I live in Amsterdam, where I work as a tour guide and occasionally as a boat captain. I've traveled extensively, both for work and in my free time.\n\nI'm naturally curious and love photography, discovering special places, meeting new people, and learning about different cultures.\n\nI've also spent a lot of time working with children in the fields of art, music, and theater. I thought it would be wonderful to bring together my experiences, my love of travel and photography, and my creativity in an adventurous story for children.\n\nAnd that's how Tsippo was born!\n\nWith Tsippo, I take you on a journey through Europe, where there's something new to discover around every corner.\n\nI hope you enjoy his adventures as much as I enjoyed imagining and creating them. In the meantime, new ideas are already bubbling up, because there's still so much more to discover!"
     ],
     "factsTitle": "A few things about me",
     "facts": [
