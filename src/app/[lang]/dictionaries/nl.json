@@ -164,13 +164,14 @@
       "nl": {
         "language": "Nederlands",
         "edition": "Nederlandse uitgave",
+        "text": "Zodra de winter nadert, vertrekt Tsippo met zijn familie vanuit het noorden van Europa naar het zuiden. Hij is dol op fotograferen. Nieuwsgierig en leergierig als hij is, vindt hij onderweg een eigenwijs kompas. Dat kompas leidt hem via allerlei interessante omwegen door dertien landen voordat hij zijn familie in Marokko terugziet.",
         "cta": "Koop op Amazon.nl",
         "coverAlt": "Omslag van de Nederlandse uitgave"
       },
       "en": {
         "language": "Engels",
         "edition": "Engelse uitgave",
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+        "text": "As winter approaches, Tsippo and his family leave northern Europe and head south. He loves taking photographs and is always curious and eager to learn. Along the way, he discovers a wayward compass that leads him on a series of fascinating detours through thirteen countries before he is reunited with his family in Morocco.",
         "cta": "Koop op Amazon.com",
         "coverAlt": "Omslag van de Engelse uitgave"
       }
