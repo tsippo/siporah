@@ -31,18 +31,18 @@
         "caption": "Londen",
         "greeting": "Groetjes uit Londen!",
         "text": "Boven op de rode dubbeldekker zie ik héél Londen. Kijk, daar staat de Big Ben!",
-        "alt": "Tsippo en een jongen boven op een rode Londense dubbeldekker"
+        "alt": "Tsippo en Kevin boven op een rode Londense dubbeldekker"
       },
       "amsterdam": {
-        "caption": "Amsterdam, met Mike",
-        "greeting": "Groetjes uit Amsterdam!",
-        "text": "Mike de kat wilde eerst niet mee. Maar fietsen langs de grachten vindt hij nu toch wel leuk!",
+        "caption": "Kopenhagen met Mike",
+        "greeting": "Groetjes uit Kopenhagen!",
+        "text": "Met Mike heb ik een zeemeermin ontmoet en fietsten we door Kopenhagen.",
         "alt": "Tsippo fietst op een blauwe fiets met Mike de kat in het mandje"
       },
       "norway": {
-        "caption": "Noorwegen",
-        "greeting": "Groetjes uit Noorwegen!",
-        "text": "Ik vaar met een echte Viking door de fjorden. Wat een golven!",
+        "caption": "Stockholm",
+        "greeting": "Groetjes uit Zweden.",
+        "text": "Met Alpha stond ik op echt Vikingschip!",
         "alt": "Tsippo en een Viking op een schip met een drakenkop"
       },
       "vienna": {
