@@ -73,20 +73,20 @@
     "mapAlt": "Een geschilderde kaart van Europa met bekende gebouwen, zoals de Big Ben, de Eiffeltoren en het Colosseum",
     "stops": {
       "norway": "Stockholm",
-      "denmark": "Denemarken",
+      "denmark": "Kopenhagen",
       "amsterdam": "Amsterdam",
       "london": "Londen",
       "berlin": "Berlijn",
       "vienna": "Wenen",
-      "budapest": "Boedapest, Hongarije",
-      "greece": "Griekenland",
+      "budapest": "Boedapest",
+      "greece": "Athene",
       "rome": "Rome",
-      "switzerland": "Zwitserland",
+      "switzerland": "de Alpen",
       "paris": "Parijs",
-      "portugal": "Portugal",
-      "sevilla": "Sevilla, Spanje",
+      "portugal": "Lissabon",
+      "sevilla": "Sevilla",
       "tarifa": "Tarifa",
-      "merjaZerga": "Merja Zerga, Marokko"
+      "merjaZerga": "Merja Zerga"
     }
   },
   "about": {
