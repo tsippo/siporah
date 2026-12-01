@@ -96,19 +96,19 @@
     "lead": "Hello, I'm Mickey and I live in amsterdam.",
     "photoPlaceholder": "Photo of the author",
     "photoAlt": "Portrait of the author",
-    "photoCaption": "Lorem ipsum, 2026",
+    "photoCaption": "Greetings from Amsterdam, 2026",
     "body": [
       "\nI'm Mickey, and I live in Amsterdam, where I work as a tour guide and occasionally as a boat captain. I've traveled extensively, both for work and in my free time.\n\nI'm naturally curious and love photography, discovering special places, meeting new people, and learning about different cultures.\n\nI've also spent a lot of time working with children in the fields of art, music, and theater. I thought it would be wonderful to bring together my experiences, my love of travel and photography, and my creativity in an adventurous story for children.\n\nAnd that's how Tsippo was born!\n\nWith Tsippo, I take you on a journey through Europe, where there's something new to discover around every corner.\n\nI hope you enjoy his adventures as much as I enjoyed imagining and creating them. In the meantime, new ideas are already bubbling up, because there's still so much more to discover!"
     ],
     "factsTitle": "A few things about me",
     "facts": [
       {
-        "label": "Lorem ipsum",
-        "text": "Dolor sit amet, consectetur adipiscing elit."
+        "label": "family",
+        "text": "I'm a proud mom of two adult daughters."
       },
       {
-        "label": "Dolor sit",
-        "text": "Sed do eiusmod tempor incididunt ut labore."
+        "label": "Favorite color",
+        "text": "Red and white"
       },
       {
         "label": "Amet elit",
@@ -136,7 +136,7 @@
   "book": {
     "eyebrow": "The book",
     "title": "Climb aboard and come along!",
-    "text": "All of Tsippo's adventures in one cheerful picture book, full of colourful drawings from all over the world. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "text": "Camera ready, red backpack on: Tsippo sets off on an adventure!\n\nHe explores new places, has unexpected encounters, and uncovers fascinating stories about history, art, and culture. Along the way, he discovers new flavors from different countries.\n\nWill you come along?",
     "coverAlt": "Cover of the book Tsippo explores the world",
     "pass": "Boarding pass",
     "airline": "Tsippo Air",
@@ -148,8 +148,8 @@
     "to": "The whole world",
     "gateLabel": "Gate",
     "gate": "Amazon",
-    "seatLabel": "Seat",
-    "seat": "On a lap",
+    "seatLabel": "seat",
+    "seat": "window seat",
     "cta": "Buy the book",
     "gift": "A lovely gift too!",
     "newTab": "opens Amazon in a new tab",
@@ -168,14 +168,14 @@
       "nl": {
         "language": "Dutch",
         "edition": "Dutch edition",
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+        "text": "Zodra de winter nadert, vertrekt Tsippo met zijn familie vanuit het noorden van Europa naar het zuiden. Hij is dol op fotograferen. Nieuwsgierig en leergierig als hij is, vindt hij onderweg een eigenwijs kompas. Dat kompas leidt hem via allerlei interessante omwegen door dertien landen voordat hij zijn familie in Marokko terugziet.",
         "cta": "Buy on Amazon.nl",
         "coverAlt": "Cover of the Dutch edition"
       },
       "en": {
         "language": "English",
         "edition": "English edition",
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+        "text": "As winter approaches, Tsippo and his family set off from northern Europe, heading south. Tsippo loves taking photographs and is always curious and eager to learn. Along the way, he discovers a wayward compass that leads him on a series of fascinating detours through thirteen countries before he is finally reunited with his family in Morocco.",
         "cta": "Buy on Amazon.com",
         "coverAlt": "Cover of the English edition"
       }
