@@ -98,19 +98,19 @@
     "photoAlt": "Portret van de auteur",
     "photoCaption": "Lorem ipsum, 2026",
     "body": [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "Ik ben Mickey, ik woon in Amsterdam en werk daar onder andere als gids en soms als schipper. Zowel voor mijn werk als in mijn vrije tijd heb ik veel gereisd. \nIk ben van nature nieuwsgierig, hou van fotograferen, bijzondere plekken ontdekken, nieuwe mensen ontmoeten en andere culturen te leren kennen.\n\nOok heb ik veel met kinderen gewerkt op het gebied van kunst, muziek en theater. Het leek me leuk om al mijn ervaringen, mijn liefde voor reizen, fotografie en mijn creativiteit samen te brengen in een avontuurlijk verhaal voor kinderen. \nZo is Tsippo ontstaan!\n\nMet Tsippo neem ik je mee op reis door Europa, waar achter iedere hoek iets nieuws te ontdekken valt.\n\nIk hoop dat je net zoveel plezier beleeft aan zijn avonturen als ik heb gehad bij het bedenken en maken ervan. Ondertussen borrelen er alweer nieuwe ideeën op, want er valt nog zoveel te ontdekken!",
       "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
       "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris."
     ],
     "factsTitle": "Een paar dingen over mij",
     "facts": [
       {
-        "label": "Lorem ipsum",
-        "text": "Dolor sit amet, consectetur adipiscing elit."
+        "label": "gezin",
+        "text": "Ik heb twee volwassen dochters. "
       },
       {
-        "label": "Dolor sit",
-        "text": "Sed do eiusmod tempor incididunt ut labore."
+        "label": "favoriete kleuren",
+        "text": "Rood en wit"
       },
       {
         "label": "Amet elit",
