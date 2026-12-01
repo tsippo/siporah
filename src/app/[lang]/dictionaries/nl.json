@@ -54,7 +54,7 @@
       "rome": {
         "caption": "Rome, met Matteo",
         "greeting": "Groetjes uit Rome!",
-        "text": "Helm op en gaan! Met Matteo zoef ik op de Vespa langs het Colosseum.",
+        "text": "Helm op en gaan! Met Matteo zoef ik op zijn scooter langs het Colosseum.",
         "alt": "Tsippo en Matteo met helmen op een rode Vespa"
       },
       "spain": {
@@ -64,15 +64,15 @@
         "alt": "Tsippo danst flamenco met Carmen in een rode jurk"
       },
       "skater": {
-        "caption": "Ergens onderweg",
-        "greeting": "Groetjes van onderweg!",
-        "text": "Waar we zijn? Geen idee! Maar skateboarden met mijn vriendin gaat supersnel.",
+        "caption": "Duitsland",
+        "greeting": "Groetjes uit Berlijn!",
+        "text": "In Berlijn nam  Mila mij mee op de skateboard. Dat ging echt supersnel!",
         "alt": "Tsippo en een meisje met vlechten samen op een skateboard"
       }
     },
     "mapAlt": "Een geschilderde kaart van Europa met bekende gebouwen, zoals de Big Ben, de Eiffeltoren en het Colosseum",
     "stops": {
-      "norway": "Noorwegen",
+      "norway": "Stockhol",
       "denmark": "Denemarken",
       "amsterdam": "Amsterdam",
       "london": "Londen",
