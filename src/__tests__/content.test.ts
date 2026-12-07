@@ -5,83 +5,99 @@ import nl from "@/app/[lang]/dictionaries/nl.json";
 import en from "@/app/[lang]/dictionaries/en.json";
 import {
   flightPath,
-  friends,
-  PHOTO_W,
+  POSTCARD_STOPS,
+  postcardFor,
   STAGE_H,
   STAGE_W,
   stopNumber,
   stops,
 } from "@/components/friends-data";
-import { EDITIONS } from "@/lib/book";
+import { POSTCARD_IMAGES } from "@/lib/postcards";
+import { BOOKS } from "@/lib/book";
 import { locales } from "@/app/[lang]/dictionaries";
 
 const publicFile = (src: string) => join(process.cwd(), "public", src);
 
 describe("book editions", () => {
-  it.each(locales)("%s edition is complete", (lang) => {
-    const e = EDITIONS[lang];
-    expect(e.url).toMatch(/^https:\/\//);
+  it("survives empty fields from the editor (removed cover or photo)", async () => {
+    // the editor drops empty fields from the file; the site must still build and render
+    const { EDITIONS, AUTHOR_PHOTO } = await import("@/lib/book");
+    for (const lang of locales) {
+      expect(EDITIONS[lang].cover === null || typeof EDITIONS[lang].cover === "string").toBe(true);
+      const url = EDITIONS[lang].url;
+      if (url) expect(url).toMatch(/^https:\/\//);
+    }
+    expect(AUTHOR_PHOTO === null || typeof AUTHOR_PHOTO === "string").toBe(true);
+  });
+
+  it.each(BOOKS.flatMap((b) => locales.map((l) => [b.id, l, b.editions[l]] as const)))(
+    "%s (%s) edition is complete",
+    (_, __, e) => {
+    // no link = "coming soon"; a link must be a real https address
+    if (e.url) expect(e.url).toMatch(/^https:\/\//);
     expect(e.title.trim()).not.toBe("");
     expect(e.author.trim()).not.toBe("");
     if (e.cover) expect(existsSync(publicFile(e.cover)), e.cover).toBe(true);
+    },
+  );
+
+  it("has both books, each with a shop name and descriptions in both languages", () => {
+    expect(BOOKS.map((b) => b.id)).toEqual(["compass", "quest"]);
+    for (const dict of [nl, en]) {
+      for (const b of BOOKS) {
+        const t = dict.shop.books[b.id];
+        expect(t.name.trim()).not.toBe("");
+        expect(t.nl.text.trim() && t.en.text.trim()).toBeTruthy();
+      }
+    }
   });
 });
 
-describe("friends album", () => {
-  it("has unique ids", () => {
-    const ids = friends.map((f) => f.id);
-    expect(new Set(ids).size).toBe(ids.length);
+describe("photo album: route and postcards", () => {
+  it("flies the route in the agreed order (Norway is the start, Morocco the end)", () => {
+    expect(stops.map((s) => s.id)).toEqual([
+      "norway", "sweden", "denmark", "amsterdam", "london", "berlin", "vienna", "budapest",
+      "greece", "rome", "switzerland", "paris", "portugal", "sevilla", "tarifa", "merjaZerga",
+    ]);
   });
 
-  it.each(friends.map((f) => [f.id, f] as const))("%s has its picture and texts", (id, f) => {
-    expect(existsSync(publicFile(f.image)), f.image).toBe(true);
-    for (const dict of [nl, en]) {
-      const item = dict.friends.items[id];
-      expect(item, `missing text for ${id}`).toBeDefined();
-      expect(item.caption && item.text && item.alt && item.greeting).toBeTruthy();
-    }
-  });
-
-  it("puts every stop and photo on the stage", () => {
+  it("puts every stop on the stage", () => {
     for (const p of stops) {
       expect(p.x).toBeGreaterThanOrEqual(0);
       expect(p.x).toBeLessThanOrEqual(STAGE_W);
       expect(p.y).toBeGreaterThanOrEqual(0);
       expect(p.y).toBeLessThanOrEqual(STAGE_H);
     }
-    for (const f of friends) {
-      expect(f.photo.x).toBeGreaterThanOrEqual(0);
-      expect(f.photo.x + PHOTO_W).toBeLessThanOrEqual(STAGE_W);
+  });
+
+  it("has a postcard for every stop after the start, in travel order", () => {
+    const withCard = stops.map((s) => postcardFor(s.id));
+    expect(withCard[0]).toBeNull(); // Norway: where he starts
+    expect(POSTCARD_STOPS).toHaveLength(14);
+    // cards follow the route order
+    const order = POSTCARD_STOPS.map((id) => stopNumber(id));
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(postcardFor("merjaZerga")).toBe("tarifa");
+  });
+
+  it.each(POSTCARD_STOPS.map((id) => [id] as const))("%s postcard has its texts in both languages", (id) => {
+    for (const dict of [nl, en]) {
+      const item = dict.friends.items[id];
+      expect(item, `missing text for ${id}`).toBeDefined();
+      expect(item.caption && item.greeting && item.text && item.alt).toBeTruthy();
     }
   });
 
-  it("flies the route in the agreed order", () => {
-    expect(stops.map((s) => s.id)).toEqual([
-      "norway", "denmark", "amsterdam", "london", "berlin", "vienna", "budapest",
-      "greece", "rome", "switzerland", "paris", "portugal", "sevilla", "tarifa", "merjaZerga",
-    ]);
-  });
-
-  it("names every stop in both languages and links friends to real stops", () => {
+  it("names every stop in both languages", () => {
     for (const dict of [nl, en]) {
       for (const p of stops) expect(dict.friends.stops[p.id], p.id).toBeTruthy();
     }
-    for (const f of friends) if (f.stop) expect(stopNumber(f.stop)).toBeGreaterThan(0);
   });
 
-  it("no photo covers a pin", () => {
-    // a polaroid is about PHOTO_W wide and 300 tall (with the tape); keep pins clear of it
-    const H = 300;
-    const PAD = 20;
-    for (const f of friends) {
-      for (const p of stops) {
-        const inside =
-          p.x > f.photo.x - PAD &&
-          p.x < f.photo.x + PHOTO_W + PAD &&
-          p.y > f.photo.y - PAD &&
-          p.y < f.photo.y + H + PAD;
-        expect(inside, `${f.id} photo covers the ${p.id} pin`).toBe(false);
-      }
+  it("postcard pictures exist and sit where the editor looks for them", () => {
+    for (const [id, src] of Object.entries(POSTCARD_IMAGES)) {
+      expect(src).toBe(`/images/postcards/cards/${id}${src!.slice(src!.lastIndexOf("."))}`);
+      expect(existsSync(publicFile(src!)), src).toBe(true);
     }
   });
 
@@ -91,7 +107,6 @@ describe("friends album", () => {
     expect(path.match(/Q /g)).toHaveLength(stops.length - 1);
     for (const p of stops.slice(1)) expect(path).toContain(` ${p.x} ${p.y}`);
     expect(path).not.toContain("NaN");
-    expect(path.trimEnd().endsWith(`${stops.at(-1)!.x} ${stops.at(-1)!.y}`)).toBe(true);
   });
 });
 

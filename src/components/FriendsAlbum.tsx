@@ -1,19 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import {
-  friends,
   flightPath,
   MAP_TOP,
-  PHOTO_W,
+  POSTCARD_STOPS,
+  POSTCARD_TINT,
+  postcardFor,
   STAGE_H,
   STAGE_W,
   stopNumber,
   stops,
-  type FriendId,
+  type PostcardId,
   type StopId,
 } from "./friends-data";
+import { POSTCARD_IMAGES } from "@/lib/postcards";
 
 type Item = { caption: string; greeting: string; text: string; alt: string };
 
@@ -25,7 +27,11 @@ export type FriendsText = {
   flipHint: string;
   signoff: string;
   mapAlt: string;
-  items: Record<FriendId, Item>;
+  prev: string;
+  next: string;
+  /** Address line on the back of a postcard, e.g. "Aan: jou!". */
+  to: string;
+  items: Record<PostcardId, Item>;
   /** Place names on the route, shown when hovering a pin. */
   stops: Record<StopId, string>;
 };
@@ -35,15 +41,17 @@ const route = flightPath();
 // Flying Tsippo on the route, in stage units
 const BIRD_W = 128;
 const BIRD_H = (BIRD_W * 300) / 360;
-const LEG_SECONDS = 36; // one trip along the whole route; then he flies back
+const LEG_SECONDS = 38; // one trip along the whole route; then he flies back
 const START_DELAY_MS = 3400; // wait until the route has drawn itself
 
 export default function FriendsAlbum({ t }: { t: FriendsText }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGPathElement>(null);
   const birdRef = useRef<SVGGElement>(null);
+  const rowRef = useRef<HTMLOListElement>(null);
   const [inView, setInView] = useState(false);
-  const [flipped, setFlipped] = useState<FriendId | null>(null);
+  const [flipped, setFlipped] = useState<PostcardId | null>(null);
+  const [highlight, setHighlight] = useState<PostcardId | null>(null);
 
   // Draw the flight path the first time the map scrolls into view.
   useEffect(() => {
@@ -121,6 +129,40 @@ export default function FriendsAlbum({ t }: { t: FriendsText }) {
     };
   }, [inView]);
 
+  // Clear the "you are here" glow on a card a moment after jumping to it.
+  useEffect(() => {
+    if (!highlight) return;
+    const id = window.setTimeout(() => setHighlight(null), 1600);
+    return () => window.clearTimeout(id);
+  }, [highlight]);
+
+  const smooth = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+  /** Scroll the postcard row (and, if needed, the page) to a card. */
+  const showCard = (id: PostcardId) => {
+    const row = rowRef.current;
+    const card = document.getElementById(`postcard-${id}`);
+    if (!row || !card) return;
+    row.scrollTo({
+      left: card.offsetLeft - (row.clientWidth - card.clientWidth) / 2,
+      behavior: smooth(),
+    });
+    row.scrollIntoView({ behavior: smooth(), block: "nearest" });
+    setHighlight(id);
+  };
+
+  const onPin = (e: MouseEvent, id: PostcardId) => {
+    e.preventDefault();
+    showCard(id);
+  };
+
+  const page = (dir: 1 | -1) => {
+    const row = rowRef.current;
+    if (!row) return;
+    row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: smooth() });
+  };
+
   return (
     <section id="avonturen" className="album">
       <div className="album-head">
@@ -145,146 +187,166 @@ export default function FriendsAlbum({ t }: { t: FriendsText }) {
         />
       </div>
 
-      <div
-        ref={stageRef}
-        className={`album-stage${inView ? " is-in-view" : ""}`}
-      >
+      <div ref={stageRef} className={`album-stage${inView ? " is-in-view" : ""}`}>
         <div className="album-canvas">
-        <Image
-          className="album-map"
-          src="/images/europe-map.png"
-          alt={t.mapAlt}
-          width={1536}
-          height={1024}
-          sizes="(max-width: 820px) 100vw, 1200px"
-          style={{ top: `${(MAP_TOP / STAGE_H) * 100}%` }}
-        />
+          <Image
+            className="album-map"
+            src="/images/europe-map.png"
+            alt={t.mapAlt}
+            width={1536}
+            height={1024}
+            sizes="(max-width: 820px) 100vw, 1200px"
+            style={{ top: `${(MAP_TOP / STAGE_H) * 100}%` }}
+          />
 
-        <svg
-          className="album-lines"
-          viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
-          aria-hidden="true"
-        >
-          <defs>
-            {/* a solid stroke that "draws" over the dashed route */}
-            <mask id="route-reveal" maskUnits="userSpaceOnUse">
-              <path
-                className="route-draw"
-                d={route}
-                pathLength={1}
-                fill="none"
-                stroke="#fff"
-                strokeWidth={14}
-              />
-            </mask>
-          </defs>
+          <svg className="album-lines" viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}>
+            <defs>
+              {/* a solid stroke that "draws" over the dashed route */}
+              <mask id="route-reveal" maskUnits="userSpaceOnUse">
+                <path
+                  className="route-draw"
+                  d={route}
+                  pathLength={1}
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth={14}
+                />
+              </mask>
+            </defs>
 
-          {/* strings from each pin up to the tape on its photo */}
-          {friends.map((f) => {
-            const pin = f.stop && stops.find((s) => s.id === f.stop);
-            if (!pin) return null;
-            return (
-              <path
-                key={f.id}
-                className="album-string"
-                d={`M ${pin.x} ${pin.y} Q ${(pin.x + f.photo.x + PHOTO_W / 2) / 2} ${
-                  Math.max(pin.y, f.photo.y) + 30
-                } ${f.photo.x + PHOTO_W / 2} ${f.photo.y + 14}`}
-              />
-            );
-          })}
+            <path ref={routeRef} className="route" d={route} mask="url(#route-reveal)" aria-hidden="true" />
 
-          <path ref={routeRef} className="route" d={route} mask="url(#route-reveal)" />
+            {/* every pin links to its postcard in the row below */}
+            {stops.map((s, i) => {
+              const card = postcardFor(s.id);
+              const pin = (
+                <>
+                  <title>{`${i + 1}. ${t.stops[s.id]}`}</title>
+                  <circle className="pin-pulse" r={18} />
+                  <circle className="pin-dot" r={15} />
+                  <text className="pin-num" y={5.5} aria-hidden="true">
+                    {i + 1}
+                  </text>
+                </>
+              );
+              return card ? (
+                <a
+                  key={s.id}
+                  href={`#postcard-${card}`}
+                  className="album-pin-link"
+                  aria-label={`${i + 1}. ${t.stops[s.id]}`}
+                  onClick={(e) => onPin(e, card)}
+                >
+                  <g className="album-pin" transform={`translate(${s.x} ${s.y})`}>
+                    {pin}
+                  </g>
+                </a>
+              ) : (
+                <g key={s.id} className="album-pin" transform={`translate(${s.x} ${s.y})`}>
+                  {pin}
+                </g>
+              );
+            })}
+          </svg>
 
-
-          {stops.map((s, i) => (
-            <g key={s.id} className="album-pin" transform={`translate(${s.x} ${s.y})`}>
-              <title>{`${i + 1}. ${t.stops[s.id]}`}</title>
-              <circle className="pin-pulse" r={18} />
-              <circle className="pin-dot" r={15} />
-              <text className="pin-num" y={5.5}>
-                {i + 1}
-              </text>
+          {/* Tsippo gets his own layer on top */}
+          <svg className="album-flyer" viewBox={`0 0 ${STAGE_W} ${STAGE_H}`} aria-hidden="true">
+            <g ref={birdRef} className="route-bird">
+              {/* scaled up on phones via CSS, around the bird's anchor point */}
+              <g className="route-bird-art">
+                <image
+                  href="/images/tsippo-flying.webp"
+                  x={-BIRD_W / 2}
+                  y={-BIRD_H * 0.62}
+                  width={BIRD_W}
+                  height={BIRD_H}
+                />
+              </g>
             </g>
-          ))}
-        </svg>
-
-        {/* Tsippo gets his own layer on top, so he flies over the photos */}
-        <svg
-          className="album-flyer"
-          viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
-          aria-hidden="true"
-        >
-          <g ref={birdRef} className="route-bird">
-            {/* scaled up on phones via CSS, around the bird's anchor point */}
-            <g className="route-bird-art">
-              <image
-                href="/images/tsippo-flying.webp"
-                x={-BIRD_W / 2}
-                y={-BIRD_H * 0.62}
-                width={BIRD_W}
-                height={BIRD_H}
-              />
-            </g>
-          </g>
-        </svg>
+          </svg>
         </div>
+      </div>
 
-        <ul className="album-photos">
-          {friends.map((f, i) => {
-            const item = t.items[f.id];
-            const isFlipped = flipped === f.id;
+      {/* the postcards, in travel order: swipe or use the arrows */}
+      <div className="postcards">
+        <button type="button" className="postcards-nav is-prev" onClick={() => page(-1)}>
+          <span aria-hidden="true">←</span>
+          <span className="sr-only">{t.prev}</span>
+        </button>
+
+        <ol ref={rowRef} className="postcard-row">
+          {POSTCARD_STOPS.map((id) => {
+            const item = t.items[id];
+            const n = stopNumber(id);
+            const image = POSTCARD_IMAGES[id];
+            const isFlipped = flipped === id;
             return (
               <li
-                key={f.id}
-                className="photo-slot"
-                style={
-                  {
-                    "--x": f.photo.x,
-                    "--y": f.photo.y,
-                    "--tilt": `${f.photo.tilt}deg`,
-                    "--tint": f.tint,
-                    "--delay": `${i * 90}ms`,
-                  } as CSSProperties
-                }
+                key={id}
+                id={`postcard-${id}`}
+                className={`postcard-slot${highlight === id ? " is-highlight" : ""}`}
+                style={{ "--tint": POSTCARD_TINT[id] } as CSSProperties}
               >
                 <button
                   type="button"
-                  className={`photo${isFlipped ? " is-flipped" : ""}`}
+                  className={`postcard${isFlipped ? " is-flipped" : ""}`}
                   aria-pressed={isFlipped}
-                  aria-label={`${item.caption}. ${isFlipped ? item.text : t.flipHint}`}
-                  onClick={() => setFlipped(isFlipped ? null : f.id)}
+                  aria-label={`${n}. ${item.caption}. ${isFlipped ? `${item.greeting} ${item.text}` : t.flipHint}`}
+                  onClick={() => setFlipped(isFlipped ? null : id)}
                 >
-                  <span className="photo-inner">
-                    <span className="photo-face photo-front">
-                      <span className="photo-img">
+                  <span className="postcard-inner">
+                    {/* front: the picture */}
+                    <span className="postcard-face postcard-front">
+                      {image ? (
                         <Image
-                          src={f.image}
+                          src={image}
                           alt={item.alt}
-                          width={f.width}
-                          height={f.height}
-                          sizes="(max-width: 820px) 70vw, 260px"
+                          fill
+                          sizes="(max-width: 820px) 80vw, 420px"
+                          className="postcard-picture"
                         />
-                      </span>
-                      <span className="photo-caption">
-                        {f.stop && <span className="photo-num">{stopNumber(f.stop)}</span>}
+                      ) : (
+                        // no drawing yet: Tsippo's sketch on a watercolour wash
+                        <span className="postcard-placeholder">
+                          <Image src="/images/tsippo-sketch.png" alt="" width={374} height={500} sizes="120px" />
+                        </span>
+                      )}
+                      <span className="postcard-label">
+                        <span className="postcard-num">{n}</span>
                         {item.caption}
                       </span>
                     </span>
-                    <span className="photo-face photo-back" aria-hidden="true">
+
+                    {/* back: the message, with a stamp in the top right corner */}
+                    <span className="postcard-face postcard-back" aria-hidden="true">
                       <span className="postcard-stamp">
-                        <Image src={f.image} alt="" width={f.width} height={f.height} sizes="60px" />
+                        <span className="postcard-stamp-art">
+                          {image ? (
+                            <Image src={image} alt="" fill sizes="70px" className="postcard-picture" />
+                          ) : (
+                            <span className="postcard-stamp-num">{n}</span>
+                          )}
+                        </span>
                       </span>
-                      <span className="postcard-greeting">{item.greeting}</span>
-                      <span className="postcard-text">{item.text}</span>
-                      <span className="postcard-sign">{t.signoff}</span>
+                      <span className="postcard-postmark" />
+                      <span className="postcard-message">
+                        <span className="postcard-greeting">{item.greeting}</span>
+                        <span className="postcard-text">{item.text}</span>
+                        <span className="postcard-sign">{t.signoff}</span>
+                      </span>
+                      <span className="postcard-address">{t.to}</span>
                     </span>
                   </span>
                 </button>
               </li>
             );
           })}
-        </ul>
+        </ol>
+
+        <button type="button" className="postcards-nav is-next" onClick={() => page(1)}>
+          <span aria-hidden="true">→</span>
+          <span className="sr-only">{t.next}</span>
+        </button>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import { config, fields, singleton } from "@keystatic/core";
 import type { ComponentSchema } from "@keystatic/core";
 import nl from "./src/app/[lang]/dictionaries/nl.json";
+import { POSTCARD_STOPS } from "./src/components/friends-data";
 
 /**
  * Content editor for the author, at /keystatic.
@@ -35,7 +36,6 @@ const LABELS: Record<string, string> = {
   floatingBuy: "Floating 'buy' button",
   notFound: "Page not found (404)",
   splash: "Loading screen text",
-  editions: "Editions",
 };
 
 const label = (key: string) =>
@@ -95,21 +95,23 @@ const texts = (lang: "nl" | "en", name: string) =>
 // ---------------------------------------------------------------------------
 // Book editions and the author photo
 // ---------------------------------------------------------------------------
-const edition = (name: string, slug: string) =>
+// Covers are stored as public/images/covers/books/<book>/<language>/cover.<ext>
+// (the editor adds the field's place in the file to the folder below).
+const edition = (name: string) =>
   fields.object(
     {
       title: fields.text({ label: "Title (as on the cover)" }),
       author: fields.text({ label: "Author" }),
       url: fields.url({
         label: "Amazon link",
-        description: "The full address of the book on Amazon, starting with https://",
-        validation: { isRequired: true },
+        description:
+          "The full address of the book on Amazon, starting with https://. Leave empty while the book isn't available yet: the shop then shows \"Coming soon\".",
       }),
       cover: fields.image({
         label: "Cover",
-        description: "Upright image, about 2:3 (e.g. 1200 × 1800 pixels).",
-        directory: `public/images/covers/${slug}`,
-        publicPath: `/images/covers/${slug}/`,
+        description: "Upright image, about 3:4 (e.g. 1200 × 1600 pixels).",
+        directory: "public/images/covers",
+        publicPath: "/images/covers/",
       }),
     },
     { label: name },
@@ -123,14 +125,38 @@ export default config({
     brand: { name: "Tsippo" },
     navigation: {
       "Site texts": ["textsNl", "textsEn"],
-      "Book & author": ["book"],
+      "Books & author": ["book"],
+      "Photo album": ["postcards"],
     },
   },
   singletons: {
     textsNl: texts("nl", "Texts – Nederlands"),
     textsEn: texts("en", "Texts – English"),
+    postcards: singleton({
+      label: "Postcard pictures",
+      path: "src/content/postcards",
+      format: { data: "json" },
+      schema: {
+        cards: fields.object(
+          Object.fromEntries(
+            POSTCARD_STOPS.map((id) => [
+              id,
+              fields.image({
+                label: nl.friends.stops[id],
+                description:
+                  "Landscape picture for the front of this postcard (e.g. 1200 × 800). Leave empty to show a placeholder. The texts are under Texts → Home – photo album → Items.",
+                // stored as public/images/postcards/cards/<stop>.<ext>
+                directory: "public/images/postcards",
+                publicPath: "/images/postcards/",
+              }),
+            ]),
+          ),
+          { label: "Postcards (in travel order)" },
+        ),
+      },
+    }),
     book: singleton({
-      label: "Book & author photo",
+      label: "Books & author photo",
       path: "src/content/book",
       format: { data: "json" },
       schema: {
@@ -140,12 +166,18 @@ export default config({
           directory: "public/images/author",
           publicPath: "/images/author/",
         }),
-        editions: fields.object(
+        books: fields.object(
           {
-            nl: edition("Dutch edition", "nl"),
-            en: edition("English edition", "en"),
+            compass: fields.object(
+              { nl: edition("Dutch edition"), en: edition("English edition") },
+              { label: "Book 1 – Het eigenwijze kompas / The Wayward Compass" },
+            ),
+            quest: fields.object(
+              { nl: edition("Dutch edition"), en: edition("English edition") },
+              { label: "Book 2 – Tsippo Quest" },
+            ),
           },
-          { label: "Editions" },
+          { label: "Books" },
         ),
       },
     }),

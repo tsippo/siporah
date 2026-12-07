@@ -3,9 +3,16 @@ import nl from "@/app/[lang]/dictionaries/nl.json";
 import en from "@/app/[lang]/dictionaries/en.json";
 import { defaultLocale, getDictionary, hasLocale, locales } from "@/app/[lang]/dictionaries";
 
-/** Every leaf path in a nested object, e.g. "book.cta". */
+/**
+ * Every text "slot" in a nested object, e.g. "book.cta" or "about.facts[].label".
+ * Lists count by the shape of their items, not their length: the author may
+ * have a different number of facts or paragraphs per language.
+ */
 function keys(obj: unknown, prefix = ""): string[] {
   if (obj === null || typeof obj !== "object") return [prefix];
+  if (Array.isArray(obj)) {
+    return [...new Set(obj.flatMap((v) => keys(v, `${prefix}[]`)))];
+  }
   return Object.entries(obj).flatMap(([k, v]) => keys(v, prefix ? `${prefix}.${k}` : k));
 }
 
@@ -15,7 +22,7 @@ function leaves(obj: unknown, prefix = ""): [string, unknown][] {
 }
 
 describe("dictionaries", () => {
-  it("Dutch and English have exactly the same keys", () => {
+  it("Dutch and English have the same texts (lists may differ in length)", () => {
     expect(keys(en).sort()).toEqual(keys(nl).sort());
   });
 

@@ -23,27 +23,39 @@
     "eyebrow": "Tsippo's photo album",
     "title": "A new friend everywhere",
     "intro": "Wherever Tsippo lands, he always takes a photo. And usually makes a new friend too! Tap a photo to read his postcard.",
-    "hint": "Tap a photo!",
+    "hint": "Tap a postcard!",
     "flipHint": "Turn over",
     "signoff": "Love, Tsippo",
     "items": {
-      "london": {
-        "caption": "London",
-        "greeting": "Greetings from London!",
-        "text": "From the top of the red double-decker I can see all of London. Look, there's Big Ben!",
-        "alt": "Tsippo and Kevin on top of a red London double-decker bus"
-      },
-      "amsterdam": {
-        "caption": "Denmark",
-        "greeting": "Greetings from Kopenhagen!",
-        "text": "Mike and I met a mermaid and cycled through Copenhagen.",
-        "alt": "Tsippo rides a blue bicycle with Mike the cat in the basket"
-      },
-      "norway": {
+      "sweden": {
         "caption": "Sweden",
         "greeting": "Greetings from Stockholm!",
         "text": "Alpha and I stood aboard a real Viking ship!",
         "alt": "Tsippo and a Viking on a ship with a dragon head"
+      },
+      "denmark": {
+        "caption": "Denmark",
+        "greeting": "Greetings from Copenhagen!",
+        "text": "Mike and I met a mermaid and cycled through Copenhagen.",
+        "alt": "Tsippo rides a blue bicycle with Mike the cat in the basket"
+      },
+      "amsterdam": {
+        "caption": "Amsterdam, with the heron",
+        "greeting": "Greetings from Amsterdam!",
+        "text": "A heron showed me the cheese market. So much cheese! I tried a little piece: yum!",
+        "alt": "Tsippo and a heron with cheese in Amsterdam"
+      },
+      "london": {
+        "caption": "London, with Kevin",
+        "greeting": "Greetings from London!",
+        "text": "From the top of the red double-decker I can see all of London. Look, there's Big Ben!",
+        "alt": "Tsippo and Kevin on top of a red London double-decker bus"
+      },
+      "berlin": {
+        "caption": "Berlin, with Mila",
+        "greeting": "Greetings from the road!",
+        "text": "In Berlin, Mila took me for a ride on her skateboard. We went super fast!",
+        "alt": "Tsippo and a girl with braids riding a skateboard together"
       },
       "vienna": {
         "caption": "Vienna, with Leopold",
@@ -51,43 +63,77 @@
         "text": "Leopold sings the whole ride through Vienna. I just sing along: tra-la-la!",
         "alt": "Tsippo and Leopold singing on the box of a horse-drawn carriage"
       },
+      "budapest": {
+        "caption": "Budapest, with Réka",
+        "greeting": "Greetings from Budapest!",
+        "text": "Réka took me to the warm baths. Then we walked across the Chain Bridge over the Danube.",
+        "alt": "Tsippo and Réka at the Chain Bridge in Budapest"
+      },
+      "greece": {
+        "caption": "Athens, with Magda",
+        "greeting": "Greetings from Athens!",
+        "text": "Magda showed me the old temple. An owl lives there, the bird of wisdom. I wonder how clever he is?",
+        "alt": "Tsippo and Magda at the temple in Athens, with an owl"
+      },
       "rome": {
         "caption": "Rome, with Matteo",
         "greeting": "Greetings from Rome!",
         "text": "Helmets on, off we go! I zoom past the Colosseum on Matteo's scooter.",
         "alt": "Tsippo and Matteo wearing helmets on a red scooter"
       },
-      "spain": {
-        "caption": "Spain, with Carmen",
+      "switzerland": {
+        "caption": "Bern, with Ruedi and Fritz",
+        "greeting": "Greetings from Switzerland!",
+        "text": "Ruedi and his dog Fritz took me up into the Alps. Fritz ran ahead and I flew right behind him!",
+        "alt": "Tsippo with Ruedi and his dog Fritz in the Alps"
+      },
+      "paris": {
+        "caption": "Paris, with Jacqueline",
+        "greeting": "Greetings from Paris!",
+        "text": "Jacqueline is a photographer, just like me! Together we took photos of the Eiffel Tower.",
+        "alt": "Tsippo and photographer Jacqueline at the Eiffel Tower"
+      },
+      "portugal": {
+        "caption": "Lisbon, with Isabel",
+        "greeting": "Greetings from Lisbon!",
+        "text": "Isabel and her father showed me the blue tiles. Then we rode the yellow tram!",
+        "alt": "Tsippo with Isabel and her father at the yellow tram in Lisbon"
+      },
+      "sevilla": {
+        "caption": "Seville, with Carmen",
         "greeting": "Greetings from Spain!",
         "text": "Carmen is teaching me flamenco. Clap, clap, twirl… oops, my backpack!",
         "alt": "Tsippo dances flamenco with Carmen in a red dress"
       },
-      "skater": {
-        "caption": "Somewhere on the way",
-        "greeting": "Greetings from the road!",
-        "text": "In Berlin, Mila took me for a ride on her skateboard. We went super fast!",
-        "alt": "Tsippo and a girl with braids riding a skateboard together"
+      "tarifa": {
+        "caption": "Tarifa, off to Morocco",
+        "greeting": "Greetings from Tarifa!",
+        "text": "From Tarifa I can already see Africa! One last flight across the sea and I'll be with my family in Morocco.",
+        "alt": "Tsippo in Tarifa, looking across the sea to Morocco"
       }
     },
     "mapAlt": "A painted map of Europe with famous buildings such as Big Ben, the Eiffel Tower and the Colosseum",
     "stops": {
-      "norway": "Stockholm",
-      "denmark": "Kopenhagen",
-      "amsterdam": "Amsterdam",
-      "london": "London",
-      "berlin": "Berlin",
-      "vienna": "Vienna",
-      "budapest": "Budapest",
-      "greece": "Athens",
-      "rome": "Rome",
-      "switzerland": "the Apls",
-      "paris": "Paris",
-      "portugal": "Lisbon",
-      "sevilla": "Seville",
-      "tarifa": "Tarifa",
-      "merjaZerga": "Merja Zerga"
-    }
+      "norway": "Norway (start)",
+      "sweden": "Stockholm, Sweden",
+      "denmark": "Copenhagen, Denmark",
+      "amsterdam": "Amsterdam, the Netherlands",
+      "london": "London, United Kingdom",
+      "berlin": "Berlin, Germany",
+      "vienna": "Vienna, Austria",
+      "budapest": "Budapest, Hungary",
+      "greece": "Athens, Greece",
+      "rome": "Rome, Italy",
+      "switzerland": "Bern, Switzerland",
+      "paris": "Paris, France",
+      "portugal": "Lisbon, Portugal",
+      "sevilla": "Seville, Spain",
+      "tarifa": "Tarifa, Spain",
+      "merjaZerga": "Merja Zerga, Morocco"
+    },
+    "prev": "Previous postcard",
+    "next": "Next postcard",
+    "to": "To: you!"
   },
   "about": {
     "metaTitle": "Who am I? | Tsippo",
@@ -152,32 +198,50 @@
     "seat": "window seat",
     "cta": "Buy the book",
     "gift": "A lovely gift too!",
-    "newTab": "opens Amazon in a new tab",
     "bonVoyage": "Have a great trip!",
-    "opening": "Opening Amazon…"
+    "opening": "Off to the bookshop…"
   },
   "floatingBuy": "Buy the book!",
   "shop": {
     "metaTitle": "Buy the book | Tsippo",
     "eyebrow": "The shop",
     "title": "Choose your book",
-    "lead": "Tsippo's adventures come in Dutch and in English. Pick your language and climb aboard!",
+    "lead": "There are two books about Tsippo, both in Dutch and in English. Pick your book and your language, and climb aboard!",
     "gift": "A lovely gift too!",
     "newTab": "opens Amazon in a new tab",
+    "soon": "Coming soon",
     "editions": {
       "nl": {
         "language": "Dutch",
         "edition": "Dutch edition",
-        "text": "Zodra de winter nadert, vertrekt Tsippo met zijn familie vanuit het noorden van Europa naar het zuiden. Hij is dol op fotograferen. Nieuwsgierig en leergierig als hij is, vindt hij onderweg een eigenwijs kompas. Dat kompas leidt hem via allerlei interessante omwegen door dertien landen voordat hij zijn familie in Marokko terugziet.",
-        "cta": "Buy on Amazon.nl",
+        "cta": "Buy on Amazon",
         "coverAlt": "Cover of the Dutch edition"
       },
       "en": {
         "language": "English",
         "edition": "English edition",
-        "text": "As winter approaches, Tsippo and his family set off from northern Europe, heading south. Tsippo loves taking photographs and is always curious and eager to learn. Along the way, he discovers a wayward compass that leads him on a series of fascinating detours through thirteen countries before he is finally reunited with his family in Morocco.",
-        "cta": "Buy on Amazon.com",
+        "cta": "Buy on Amazon",
         "coverAlt": "Cover of the English edition"
+      }
+    },
+    "books": {
+      "compass": {
+        "name": "The Wayward Compass",
+        "nl": {
+          "text": "Zodra de winter nadert, vertrekt Tsippo met zijn familie vanuit het noorden van Europa naar het zuiden. Hij is dol op fotograferen. Nieuwsgierig en leergierig als hij is, vindt hij onderweg een eigenwijs kompas. Dat kompas leidt hem via allerlei interessante omwegen door dertien landen voordat hij zijn familie in Marokko terugziet."
+        },
+        "en": {
+          "text": "As winter approaches, Tsippo and his family set off from northern Europe, heading south. Tsippo loves taking photographs and is always curious and eager to learn. Along the way, he discovers a wayward compass that leads him on a series of fascinating detours through thirteen countries before he is finally reunited with his family in Morocco."
+        }
+      },
+      "quest": {
+        "name": "Tsippo Quest",
+        "nl": {
+          "text": "Ga samen met Tsippo op ontdekkingsreis door Europa! Los puzzels en raadsels op, vind je weg door doolhoven en ontdek wat elk land zo bijzonder maakt. Een doeboek vol cultuur, kleur en avontuur."
+        },
+        "en": {
+          "text": "Join Tsippo on a journey of discovery through Europe! Solve puzzles and riddles, find your way through mazes and discover what makes each country special. An activity book full of culture, colour and adventure."
+        }
       }
     }
   },
