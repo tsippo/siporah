@@ -161,23 +161,42 @@
     "metaTitle": "Buy the book | Tsippo",
     "eyebrow": "The shop",
     "title": "Choose your book",
-    "lead": "Tsippo's adventures come in Dutch and in English. Pick your language and climb aboard!",
+    "lead": "There are two books about Tsippo, both in Dutch and in English. Pick your book and your language, and climb aboard!",
     "gift": "A lovely gift too!",
     "newTab": "opens Amazon in a new tab",
+    "soon": "Coming soon",
     "editions": {
       "nl": {
         "language": "Dutch",
         "edition": "Dutch edition",
-        "text": "Zodra de winter nadert, vertrekt Tsippo met zijn familie vanuit het noorden van Europa naar het zuiden. Hij is dol op fotograferen. Nieuwsgierig en leergierig als hij is, vindt hij onderweg een eigenwijs kompas. Dat kompas leidt hem via allerlei interessante omwegen door dertien landen voordat hij zijn familie in Marokko terugziet.",
-        "cta": "Buy on Amazon.nl",
+        "cta": "Buy on Amazon",
         "coverAlt": "Cover of the Dutch edition"
       },
       "en": {
         "language": "English",
         "edition": "English edition",
-        "text": "As winter approaches, Tsippo and his family set off from northern Europe, heading south. Tsippo loves taking photographs and is always curious and eager to learn. Along the way, he discovers a wayward compass that leads him on a series of fascinating detours through thirteen countries before he is finally reunited with his family in Morocco.",
-        "cta": "Buy on Amazon.com",
+        "cta": "Buy on Amazon",
         "coverAlt": "Cover of the English edition"
+      }
+    },
+    "books": {
+      "compass": {
+        "name": "The Wayward Compass",
+        "nl": {
+          "text": "Zodra de winter nadert, vertrekt Tsippo met zijn familie vanuit het noorden van Europa naar het zuiden. Hij is dol op fotograferen. Nieuwsgierig en leergierig als hij is, vindt hij onderweg een eigenwijs kompas. Dat kompas leidt hem via allerlei interessante omwegen door dertien landen voordat hij zijn familie in Marokko terugziet."
+        },
+        "en": {
+          "text": "As winter approaches, Tsippo and his family set off from northern Europe, heading south. Tsippo loves taking photographs and is always curious and eager to learn. Along the way, he discovers a wayward compass that leads him on a series of fascinating detours through thirteen countries before he is finally reunited with his family in Morocco."
+        }
+      },
+      "quest": {
+        "name": "Tsippo Quest",
+        "nl": {
+          "text": "Ga samen met Tsippo op ontdekkingsreis door Europa! Los puzzels en raadsels op, vind je weg door doolhoven en ontdek wat elk land zo bijzonder maakt. Een doeboek vol cultuur, kleur en avontuur."
+        },
+        "en": {
+          "text": "Join Tsippo on a journey of discovery through Europe! Solve puzzles and riddles, find your way through mazes and discover what makes each country special. An activity book full of culture, colour and adventure."
+        }
       }
     }
   },

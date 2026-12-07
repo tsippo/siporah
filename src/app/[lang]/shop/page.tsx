@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import BookCover from "@/components/BookCover";
 import SiteHeader from "@/components/SiteHeader";
-import { EDITIONS } from "@/lib/book";
+import { BOOKS } from "@/lib/book";
 import { getDictionary, hasLocale, locales } from "../dictionaries";
 
 export async function generateMetadata({
@@ -41,36 +41,52 @@ export default async function ShopPage({ params }: PageProps<"/[lang]/shop">) {
           <p className="shop-lead">{s.lead}</p>
         </header>
 
-        <ul className="shop-books">
-          {order.map((code) => {
-            const edition = EDITIONS[code];
-            const e = s.editions[code];
-            return (
-              <li key={code} className="shop-card">
-                <span className="shop-lang">{e.language}</span>
-                <div className="shop-book">
-                  <BookCover
-                    edition={edition}
-                    label={`${e.cta} (${s.newTab})`}
-                    coverAlt={e.coverAlt}
-                  />
-                </div>
-                <p className="shop-edition">{e.edition}</p>
-                <h2 lang={code}>{edition.title}</h2>
-                <p className="shop-text">{e.text}</p>
-                <a
-                  href={edition.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cta shop-cta"
-                >
-                  {e.cta} <span aria-hidden="true">→</span>
-                  <span className="sr-only"> ({s.newTab})</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        {BOOKS.map((book) => {
+          const b = s.books[book.id];
+          return (
+            <section key={book.id} className="shop-series" aria-labelledby={`book-${book.id}`}>
+              <h2 id={`book-${book.id}`} className="shop-series-title">
+                {b.name}
+              </h2>
+              <ul className="shop-books">
+                {order.map((code) => {
+                  const edition = book.editions[code];
+                  const e = s.editions[code];
+                  return (
+                    <li key={code} className="shop-card">
+                      <span className="shop-lang">{e.language}</span>
+                      <div className="shop-book">
+                        <BookCover
+                          edition={edition}
+                          label={`${e.cta} (${s.newTab})`}
+                          coverAlt={`${e.coverAlt}: ${edition.title}`}
+                        />
+                      </div>
+                      <p className="shop-edition">{e.edition}</p>
+                      <h3 lang={code}>{edition.title}</h3>
+                      <p className="shop-text" lang={code}>
+                        {b[code].text}
+                      </p>
+                      {edition.url ? (
+                        <a
+                          href={edition.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="cta shop-cta"
+                        >
+                          {e.cta} <span aria-hidden="true">→</span>
+                          <span className="sr-only"> ({s.newTab})</span>
+                        </a>
+                      ) : (
+                        <p className="shop-soon">{s.soon}</p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
 
         <div className="shop-gift">
           <Image src="/images/tsippo-sketch.png" alt="" width={374} height={500} />

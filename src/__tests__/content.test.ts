@@ -12,7 +12,7 @@ import {
   stopNumber,
   stops,
 } from "@/components/friends-data";
-import { EDITIONS } from "@/lib/book";
+import { BOOKS } from "@/lib/book";
 import { locales } from "@/app/[lang]/dictionaries";
 
 const publicFile = (src: string) => join(process.cwd(), "public", src);
@@ -23,17 +23,32 @@ describe("book editions", () => {
     const { EDITIONS, AUTHOR_PHOTO } = await import("@/lib/book");
     for (const lang of locales) {
       expect(EDITIONS[lang].cover === null || typeof EDITIONS[lang].cover === "string").toBe(true);
-      expect(EDITIONS[lang].url).toMatch(/^https:\/\//);
+      const url = EDITIONS[lang].url;
+      if (url) expect(url).toMatch(/^https:\/\//);
     }
     expect(AUTHOR_PHOTO === null || typeof AUTHOR_PHOTO === "string").toBe(true);
   });
 
-  it.each(locales)("%s edition is complete", (lang) => {
-    const e = EDITIONS[lang];
-    expect(e.url).toMatch(/^https:\/\//);
+  it.each(BOOKS.flatMap((b) => locales.map((l) => [b.id, l, b.editions[l]] as const)))(
+    "%s (%s) edition is complete",
+    (_, __, e) => {
+    // no link = "coming soon"; a link must be a real https address
+    if (e.url) expect(e.url).toMatch(/^https:\/\//);
     expect(e.title.trim()).not.toBe("");
     expect(e.author.trim()).not.toBe("");
     if (e.cover) expect(existsSync(publicFile(e.cover)), e.cover).toBe(true);
+    },
+  );
+
+  it("has both books, each with a shop name and descriptions in both languages", () => {
+    expect(BOOKS.map((b) => b.id)).toEqual(["compass", "quest"]);
+    for (const dict of [nl, en]) {
+      for (const b of BOOKS) {
+        const t = dict.shop.books[b.id];
+        expect(t.name.trim()).not.toBe("");
+        expect(t.nl.text.trim() && t.en.text.trim()).toBeTruthy();
+      }
+    }
   });
 });
 
