@@ -40,8 +40,9 @@ describe("content editor (Keystatic)", () => {
   it("covers sit where the image field looks for them", () => {
     // Keystatic only recognises an image that lives under the field's publicPath;
     // anything else shows as empty and would be erased on the next save.
-    for (const [lang, e] of Object.entries(book.editions)) {
-      expect(e.cover.startsWith(`/images/covers/${lang}/`), e.cover).toBe(true);
+    for (const [lang, e] of Object.entries(book.editions) as [string, { cover?: string }][]) {
+      // an empty cover is fine (the editor leaves it out; the site draws a placeholder)
+      if (e.cover) expect(e.cover.startsWith(`/images/covers/${lang}/`), e.cover).toBe(true);
     }
   });
 

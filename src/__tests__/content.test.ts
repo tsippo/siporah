@@ -18,6 +18,16 @@ import { locales } from "@/app/[lang]/dictionaries";
 const publicFile = (src: string) => join(process.cwd(), "public", src);
 
 describe("book editions", () => {
+  it("survives empty fields from the editor (removed cover or photo)", async () => {
+    // the editor drops empty fields from the file; the site must still build and render
+    const { EDITIONS, AUTHOR_PHOTO } = await import("@/lib/book");
+    for (const lang of locales) {
+      expect(EDITIONS[lang].cover === null || typeof EDITIONS[lang].cover === "string").toBe(true);
+      expect(EDITIONS[lang].url).toMatch(/^https:\/\//);
+    }
+    expect(AUTHOR_PHOTO === null || typeof AUTHOR_PHOTO === "string").toBe(true);
+  });
+
   it.each(locales)("%s edition is complete", (lang) => {
     const e = EDITIONS[lang];
     expect(e.url).toMatch(/^https:\/\//);
