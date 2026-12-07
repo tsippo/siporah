@@ -1,0 +1,11 @@
+{
+  "cards": {
+    "sweden": "/images/postcards/cards/sweden.png",
+    "denmark": "/images/postcards/cards/denmark.png",
+    "london": "/images/postcards/cards/london.png",
+    "berlin": "/images/postcards/cards/berlin.png",
+    "vienna": "/images/postcards/cards/vienna.png",
+    "rome": "/images/postcards/cards/rome.png",
+    "sevilla": "/images/postcards/cards/sevilla.png"
+  }
+}

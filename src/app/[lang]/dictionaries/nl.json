@@ -23,27 +23,39 @@
     "eyebrow": "Tsippo's fotoalbum",
     "title": "Overal een nieuwe vriend",
     "intro": "Waar Tsippo ook landt, hij maakt altijd een foto. En meestal ook een nieuwe vriend! Tik op een foto en lees zijn ansichtkaart.",
-    "hint": "Tik op een foto!",
+    "hint": "Tik op een kaart!",
     "flipHint": "Draai om",
     "signoff": "Liefs, Tsippo",
     "items": {
-      "london": {
-        "caption": "Londen",
-        "greeting": "Groetjes uit Londen!",
-        "text": "Boven op de rode dubbeldekker zie ik héél Londen. Kijk, daar staat de Big Ben!",
-        "alt": "Tsippo en Kevin boven op een rode Londense dubbeldekker"
+      "sweden": {
+        "caption": "Stockholm",
+        "greeting": "Groetjes uit Zweden.",
+        "text": "Met Alpha stond ik op echt Vikingschip!",
+        "alt": "Tsippo en een Viking op een schip met een drakenkop"
       },
-      "amsterdam": {
+      "denmark": {
         "caption": "Kopenhagen met Mike",
         "greeting": "Groetjes uit Kopenhagen!",
         "text": "Met Mike heb ik een zeemeermin ontmoet en fietsten we door Kopenhagen.",
         "alt": "Tsippo fietst op een blauwe fiets met Mike de kat in het mandje"
       },
-      "norway": {
-        "caption": "Stockholm",
-        "greeting": "Groetjes uit Zweden.",
-        "text": "Met Alpha stond ik op echt Vikingschip!",
-        "alt": "Tsippo en een Viking op een schip met een drakenkop"
+      "amsterdam": {
+        "caption": "Amsterdam, met de reiger",
+        "greeting": "Groetjes uit Amsterdam!",
+        "text": "Een reiger liet me de kaasmarkt zien. Zóveel kaas! Ik heb een stukje geproefd: lekker!",
+        "alt": "Tsippo en een reiger bij de kaas in Amsterdam"
+      },
+      "london": {
+        "caption": "Londen, met Kevin",
+        "greeting": "Groetjes uit Londen!",
+        "text": "Boven op de rode dubbeldekker zie ik héél Londen. Kijk, daar staat de Big Ben!",
+        "alt": "Tsippo en Kevin boven op een rode Londense dubbeldekker"
+      },
+      "berlin": {
+        "caption": "Duitsland",
+        "greeting": "Groetjes uit Berlijn!",
+        "text": "In Berlijn nam Mila mij mee op de skateboard. Dat ging echt supersnel!",
+        "alt": "Tsippo en een meisje met vlechten samen op een skateboard"
       },
       "vienna": {
         "caption": "Wenen, met Leopold",
@@ -51,43 +63,77 @@
         "text": "Leopold zingt de hele rit door Wenen. Ik zing gewoon mee: tra-la-la!",
         "alt": "Tsippo en Leopold zingen op de bok van een paardenkoets"
       },
+      "budapest": {
+        "caption": "Boedapest, met Réka",
+        "greeting": "Groetjes uit Boedapest!",
+        "text": "Réka nam me mee naar de warme baden. Daarna liepen we over de Kettingbrug over de Donau.",
+        "alt": "Tsippo en Réka bij de Kettingbrug in Boedapest"
+      },
+      "greece": {
+        "caption": "Athene, met Magda",
+        "greeting": "Groetjes uit Athene!",
+        "text": "Magda liet me de oude tempel zien. Daar woont een uil, de vogel van de wijsheid. Hoe slim zou hij zijn?",
+        "alt": "Tsippo en Magda bij de tempel in Athene, met een uil"
+      },
       "rome": {
         "caption": "Rome, met Matteo",
         "greeting": "Groetjes uit Rome!",
         "text": "Helm op en gaan! Met Matteo zoef ik op zijn scooter langs het Colosseum.",
         "alt": "Tsippo en Matteo met helmen op een rode Vespa"
       },
-      "spain": {
-        "caption": "Spanje, met Carmen",
+      "switzerland": {
+        "caption": "Bern, met Ruedi en Fritz",
+        "greeting": "Groetjes uit Zwitserland!",
+        "text": "Ruedi en zijn hond Fritz namen me mee de Alpen in. Fritz rende vooruit en ik vloog erachteraan!",
+        "alt": "Tsippo met Ruedi en hond Fritz in de Alpen"
+      },
+      "paris": {
+        "caption": "Parijs, met Jacqueline",
+        "greeting": "Groetjes uit Parijs!",
+        "text": "Jacqueline is fotograaf, net als ik! Samen maakten we foto's van de Eiffeltoren.",
+        "alt": "Tsippo en fotograaf Jacqueline bij de Eiffeltoren"
+      },
+      "portugal": {
+        "caption": "Lissabon, met Isabel",
+        "greeting": "Groetjes uit Lissabon!",
+        "text": "Isabel en haar vader lieten me de blauwe tegeltjes zien. Daarna reden we mee in de gele tram!",
+        "alt": "Tsippo met Isabel en haar vader bij de gele tram in Lissabon"
+      },
+      "sevilla": {
+        "caption": "Sevilla, met Carmen",
         "greeting": "Groetjes uit Spanje!",
         "text": "Carmen leert me flamenco dansen. Klap, klap, draai… oeps, mijn rugzak!",
         "alt": "Tsippo danst flamenco met Carmen in een rode jurk"
       },
-      "skater": {
-        "caption": "Duitsland",
-        "greeting": "Groetjes uit Berlijn!",
-        "text": "In Berlijn nam Mila mij mee op de skateboard. Dat ging echt supersnel!",
-        "alt": "Tsippo en een meisje met vlechten samen op een skateboard"
+      "tarifa": {
+        "caption": "Tarifa, op naar Marokko",
+        "greeting": "Groetjes uit Tarifa!",
+        "text": "Vanuit Tarifa kan ik Afrika al zien! Nog één stukje vliegen over de zee, dan ben ik bij mijn familie in Marokko.",
+        "alt": "Tsippo in Tarifa, kijkend over de zee naar Marokko"
       }
     },
     "mapAlt": "Een geschilderde kaart van Europa met bekende gebouwen, zoals de Big Ben, de Eiffeltoren en het Colosseum",
     "stops": {
-      "norway": "Stockholm",
-      "denmark": "Kopenhagen",
-      "amsterdam": "Amsterdam",
-      "london": "Londen",
-      "berlin": "Berlijn",
-      "vienna": "Wenen",
-      "budapest": "Boedapest",
-      "greece": "Athene",
-      "rome": "Rome",
-      "switzerland": "de Alpen",
-      "paris": "Parijs",
-      "portugal": "Lissabon",
-      "sevilla": "Sevilla",
-      "tarifa": "Tarifa",
-      "merjaZerga": "Merja Zerga"
-    }
+      "norway": "Noorwegen (start)",
+      "sweden": "Stockholm, Zweden",
+      "denmark": "Kopenhagen, Denemarken",
+      "amsterdam": "Amsterdam, Nederland",
+      "london": "Londen, Verenigd Koninkrijk",
+      "berlin": "Berlijn, Duitsland",
+      "vienna": "Wenen, Oostenrijk",
+      "budapest": "Boedapest, Hongarije",
+      "greece": "Athene, Griekenland",
+      "rome": "Rome, Italië",
+      "switzerland": "Bern, Zwitserland",
+      "paris": "Parijs, Frankrijk",
+      "portugal": "Lissabon, Portugal",
+      "sevilla": "Sevilla, Spanje",
+      "tarifa": "Tarifa, Spanje",
+      "merjaZerga": "Merja Zerga, Marokko"
+    },
+    "prev": "Vorige kaart",
+    "next": "Volgende kaart",
+    "to": "Aan: jou!"
   },
   "about": {
     "metaTitle": "Wie ben ik? | Tsippo",

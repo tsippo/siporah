@@ -1,6 +1,7 @@
 import { config, fields, singleton } from "@keystatic/core";
 import type { ComponentSchema } from "@keystatic/core";
 import nl from "./src/app/[lang]/dictionaries/nl.json";
+import { POSTCARD_STOPS } from "./src/components/friends-data";
 
 /**
  * Content editor for the author, at /keystatic.
@@ -125,11 +126,35 @@ export default config({
     navigation: {
       "Site texts": ["textsNl", "textsEn"],
       "Books & author": ["book"],
+      "Photo album": ["postcards"],
     },
   },
   singletons: {
     textsNl: texts("nl", "Texts – Nederlands"),
     textsEn: texts("en", "Texts – English"),
+    postcards: singleton({
+      label: "Postcard pictures",
+      path: "src/content/postcards",
+      format: { data: "json" },
+      schema: {
+        cards: fields.object(
+          Object.fromEntries(
+            POSTCARD_STOPS.map((id) => [
+              id,
+              fields.image({
+                label: nl.friends.stops[id],
+                description:
+                  "Landscape picture for the front of this postcard (e.g. 1200 × 800). Leave empty to show a placeholder. The texts are under Texts → Home – photo album → Items.",
+                // stored as public/images/postcards/cards/<stop>.<ext>
+                directory: "public/images/postcards",
+                publicPath: "/images/postcards/",
+              }),
+            ]),
+          ),
+          { label: "Postcards (in travel order)" },
+        ),
+      },
+    }),
     book: singleton({
       label: "Books & author photo",
       path: "src/content/book",
