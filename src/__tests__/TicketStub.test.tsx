@@ -2,12 +2,14 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import TicketStub from "@/components/TicketStub";
 
+const router = vi.hoisted(() => ({ push: vi.fn(), prefetch: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
+
 const props = {
-  href: "https://www.amazon.nl",
+  href: "/nl/shop",
   label: "Koop het boek",
-  newTab: "opent in een nieuw tabblad",
   bonVoyage: "Goede reis!",
-  opening: "Amazon wordt geopend…",
+  opening: "Op naar de boekenwinkel…",
 };
 
 const stub = () => document.querySelector(".pass-stub")!;
@@ -19,7 +21,8 @@ describe("TicketStub", () => {
 
   beforeEach(() => {
     vi.useFakeTimers();
-    open = vi.fn(() => ({ opener: window }) as unknown as Window);
+    router.push.mockClear();
+    open = vi.fn();
     vi.stubGlobal("open", open);
   });
   afterEach(() => {
@@ -27,16 +30,14 @@ describe("TicketStub", () => {
     vi.unstubAllGlobals();
   });
 
-  it("is a normal, accessible new-tab link", () => {
+  it("is a normal link to the books page of this site (works without JavaScript too)", () => {
     render(<TicketStub {...props} />);
-    expect(link()).toHaveAttribute("href", props.href);
-    expect(link()).toHaveAttribute("target", "_blank");
-    expect(link()).toHaveAttribute("rel", "noopener noreferrer");
-    expect(link()).toHaveAccessibleName(/opent in een nieuw tabblad/);
+    expect(link()).toHaveAttribute("href", "/nl/shop");
+    expect(link()).not.toHaveAttribute("target");
     expect(overlay()).toBeNull();
   });
 
-  it("tears off, shows the bon-voyage screen, then opens Amazon", () => {
+  it("tears off, shows the bon-voyage screen, then goes to the books page", () => {
     render(<TicketStub {...props} />);
     const notPrevented = fireEvent.click(link());
     expect(notPrevented).toBe(false); // we take over the navigation
@@ -48,60 +49,47 @@ describe("TicketStub", () => {
     act(() => vi.advanceTimersByTime(250)); // 450 ms
     expect(overlay()).toHaveClass("is-shown");
     expect(screen.getByText("Goede reis!")).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Amazon wordt geopend…");
-    expect(open).not.toHaveBeenCalled();
+    expect(screen.getByRole("status")).toHaveTextContent("Op naar de boekenwinkel…");
+    expect(router.push).not.toHaveBeenCalled();
 
-    act(() => vi.advanceTimersByTime(400)); // 850 ms
-    expect(open).toHaveBeenCalledOnce();
-    expect(open).toHaveBeenCalledWith(props.href, "_blank");
-    expect(open.mock.results[0].value.opener).toBeNull();
-
-    act(() => vi.advanceTimersByTime(1000)); // back to normal
-    expect(stub()).not.toHaveClass("is-torn");
-    expect(overlay()).toBeNull();
+    act(() => vi.advanceTimersByTime(500)); // 950 ms
+    expect(router.push).toHaveBeenCalledOnce();
+    expect(router.push).toHaveBeenCalledWith("/nl/shop");
+    expect(open).not.toHaveBeenCalled(); // never Amazon from here
   });
 
   it("ignores extra clicks while the animation runs", () => {
     render(<TicketStub {...props} />);
     fireEvent.click(link());
     expect(fireEvent.click(link())).toBe(false);
-    act(() => vi.advanceTimersByTime(2000));
-    expect(open).toHaveBeenCalledOnce();
-  });
-
-  it("goes to Amazon in the same tab when the new tab is blocked", () => {
-    open.mockReturnValue(null);
-    const location = { href: "http://localhost/nl" };
-    vi.stubGlobal("location", location);
-    render(<TicketStub {...props} />);
-    fireEvent.click(link());
-    act(() => vi.advanceTimersByTime(900));
-    expect(location.href).toBe(props.href);
+    act(() => vi.advanceTimersByTime(2500));
+    expect(router.push).toHaveBeenCalledOnce();
   });
 
   it.each([{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { button: 1 }])(
     "leaves %o clicks to the browser",
     (init) => {
       render(<TicketStub {...props} />);
-      expect(fireEvent.click(link(), init)).toBe(true);
+      fireEvent.click(link(), init);
       expect(stub()).not.toHaveClass("is-wiggle");
-      act(() => vi.advanceTimersByTime(2000));
-      expect(open).not.toHaveBeenCalled();
+      act(() => vi.advanceTimersByTime(2500));
+      expect(router.push).not.toHaveBeenCalled();
     },
   );
 
   it("skips the animation for people who prefer reduced motion", () => {
     (globalThis as { __reducedMotion?: boolean }).__reducedMotion = true;
     render(<TicketStub {...props} />);
-    expect(fireEvent.click(link())).toBe(true);
+    fireEvent.click(link());
     expect(overlay()).toBeNull();
+    expect(router.push).not.toHaveBeenCalled(); // the plain link navigates instead
   });
 
   it("cleans up its timers when it disappears mid-animation", () => {
     const { unmount } = render(<TicketStub {...props} />);
     fireEvent.click(link());
     unmount();
-    act(() => vi.advanceTimersByTime(2000));
-    expect(open).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(2500));
+    expect(router.push).not.toHaveBeenCalled();
   });
 });

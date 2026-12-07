@@ -1,65 +1,71 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 
 type Props = {
+  /** Where the ticket takes you: the books page of this site. */
   href: string;
   label: string;
-  newTab: string;
   bonVoyage: string;
   opening: string;
 };
 
-// Timeline (ms). Amazon must open soon after the click, or browsers block the new tab.
+// Timeline (ms)
 const WIGGLE = 180;
 const OVERLAY_AT = 420;
-const OPEN_AT = 800;
-const RESET_AT = 1700;
+const GO_AT = 900;
+const RESET_AT = 1900;
 
 /**
  * The boarding pass stub. Clicking it tears the stub off, fades the page to
- * a "bon voyage" sky with Tsippo, then opens Amazon in a new tab.
+ * a "bon voyage" sky with Tsippo, then takes you to the books page.
  */
-export default function TicketStub({ href, label, newTab, bonVoyage, opening }: Props) {
+export default function TicketStub({ href, label, bonVoyage, opening }: Props) {
+  const router = useRouter();
   const [phase, setPhase] = useState<"idle" | "wiggle" | "torn">("idle");
   const [overlay, setOverlay] = useState(false);
   const timers = useRef<number[]>([]);
 
+  // Next.js keeps the page alive in the background after navigating away; when
+  // it hides, stop the timers and reset, so "Goede reis!" isn't still showing
+  // when the visitor comes back.
   useEffect(() => {
     const list = timers.current;
-    return () => list.forEach(clearTimeout);
+    return () => {
+      list.forEach(clearTimeout);
+      list.length = 0;
+      setOverlay(false);
+      setPhase("idle");
+    };
   }, []);
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     // keep normal behaviour for ctrl/cmd/shift/middle clicks and reduced motion
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (phase !== "idle") {
-      e.preventDefault();
-      return;
-    }
     e.preventDefault();
+    if (phase !== "idle") return;
 
     const at = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms));
     setPhase("wiggle");
     at(WIGGLE, () => setPhase("torn"));
     at(OVERLAY_AT, () => setOverlay(true));
-    at(OPEN_AT, () => {
-      const win = window.open(href, "_blank");
-      if (win) win.opener = null;
-      else window.location.href = href; // new tab blocked: go in this tab instead
+    at(GO_AT, () => router.push(href));
+    // only matters if the page didn't change (e.g. navigation failed)
+    at(RESET_AT, () => {
+      setOverlay(false);
+      setPhase("idle");
     });
-    at(OPEN_AT + 350, () => setOverlay(false));
-    at(RESET_AT, () => setPhase("idle"));
   };
 
   return (
     <div className={`pass-stub${phase !== "idle" ? ` is-${phase}` : ""}`}>
-      <a href={href} target="_blank" rel="noopener noreferrer" className="pass-cta" onClick={onClick}>
+      <Link href={href} className="pass-cta" onClick={onClick}>
         {label} <span aria-hidden="true">→</span>
-        <span className="sr-only"> ({newTab})</span>
-      </a>
+      </Link>
 
       {/* only exists after a click, so it is always rendered in the browser */}
       {phase !== "idle" &&

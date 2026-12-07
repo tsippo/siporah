@@ -19,3 +19,13 @@ describe("a book that isn't on sale yet", () => {
     }
   });
 });
+
+describe("the book on the home page", () => {
+  it("links to the books page of this site, not to Amazon", () => {
+    const e: Edition = { title: "Tsippo", author: "Mickey ten Have", url: "https://www.amazon.com/dp/1", cover: null };
+    render(<BookCover edition={e} href="/nl/shop" label="Koop het boek" coverAlt="Omslag" />);
+    const link = screen.getByRole("link");
+    expect(link).toHaveAttribute("href", "/nl/shop");
+    expect(link).not.toHaveAttribute("target");
+  });
+});

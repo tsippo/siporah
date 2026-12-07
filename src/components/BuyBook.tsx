@@ -14,10 +14,10 @@ const peeks = [
 ];
 
 export default function BuyBook({ lang, t }: Props) {
-  // the page language's edition, or the other one while it isn't available yet
-  const featured = featuredEdition(lang);
-  const edition = featured ?? EDITIONS[lang];
-  const href = featured?.url ?? `/${lang}/shop`;
+  // the cover shows the page language's edition (or the other one while it
+  // isn't available yet); the cover and the ticket both go to the books page
+  const edition = featuredEdition(lang) ?? EDITIONS[lang];
+  const href = `/${lang}/shop`;
 
   return (
     <section id="boek" className="buy">
@@ -29,7 +29,7 @@ export default function BuyBook({ lang, t }: Props) {
             </span>
           ))}
 
-          <BookCover edition={edition} label={`${t.cta} (${t.newTab})`} coverAlt={t.coverAlt} />
+          <BookCover edition={edition} href={href} label={t.cta} coverAlt={t.coverAlt} />
 
           <Image
             className="book-tsippo"
@@ -79,7 +79,6 @@ export default function BuyBook({ lang, t }: Props) {
             <TicketStub
               href={href}
               label={t.cta}
-              newTab={t.newTab}
               bonVoyage={t.bonVoyage}
               opening={t.opening}
             />
