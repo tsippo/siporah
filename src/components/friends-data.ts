@@ -49,8 +49,9 @@ export const stops: Stop[] = [
 /** 1-based number of a stop on the route (shown on its pin). */
 export const stopNumber = (id: StopId) => stops.findIndex((s) => s.id === id) + 1;
 
-/** The stops that have a postcard, in travel order. */
+/** The stops that have a postcard, in travel order (all but the final arrival). */
 export const POSTCARD_STOPS = [
+  "norway",
   "sweden",
   "denmark",
   "amsterdam",
@@ -71,6 +72,7 @@ export type PostcardId = (typeof POSTCARD_STOPS)[number];
 
 /** Background colour behind each postcard picture. */
 export const POSTCARD_TINT: Record<PostcardId, string> = {
+  norway: "#e3ecf6",
   sweden: "#dcefee",
   denmark: "#fbe6d4",
   amsterdam: "#fdf0cf",
