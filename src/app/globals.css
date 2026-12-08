@@ -515,6 +515,42 @@ body {
 .postcard-slot:nth-child(even) {
   rotate: 1deg;
 }
+/* a strip of tape holding each card on the page; it sits on the slot, not
+   on the card, so it stays put when the card flips */
+.postcard-slot {
+  position: relative;
+  --tape-tilt: -3deg;
+}
+.postcard-slot:nth-child(3n + 2) {
+  --tape-tilt: 4deg;
+}
+.postcard-slot:nth-child(3n) {
+  --tape-tilt: -6deg;
+}
+.postcard-slot::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: -12px;
+  width: 26%;
+  height: 28px;
+  translate: -50% 0;
+  rotate: var(--tape-tilt);
+  /* translucent paper tape with torn-looking ends */
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35), transparent 30%, transparent 70%, rgba(255, 255, 255, 0.3)),
+    rgba(255, 232, 160, 0.78);
+  box-shadow: 0 1px 3px rgba(60, 40, 20, 0.18);
+  -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)),
+    repeating-linear-gradient(#000 0 3px, transparent 3px 5px);
+  -webkit-mask-composite: source-over;
+  mask:
+    linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)),
+    repeating-linear-gradient(#000 0 3px, transparent 3px 5px);
+  mask-composite: add;
+  pointer-events: none;
+}
 .postcard-slot:hover,
 .postcard-slot:focus-within {
   rotate: 0deg;
