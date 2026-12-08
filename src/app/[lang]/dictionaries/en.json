@@ -27,6 +27,12 @@
     "flipHint": "Turn over",
     "signoff": "Love, Tsippo",
     "items": {
+      "norway": {
+        "caption": "Norway, where it all begins",
+        "greeting": "Greetings from Norway!",
+        "text": "This is where my journey begins! Winter is coming, so my family and I are flying south. Camera on, backpack packed: off I go!",
+        "alt": "Tsippo in Norway, ready to set off"
+      },
       "sweden": {
         "caption": "Sweden",
         "greeting": "Greetings from Stockholm!",
@@ -114,7 +120,7 @@
     },
     "mapAlt": "A painted map of Europe with famous buildings such as Big Ben, the Eiffel Tower and the Colosseum",
     "stops": {
-      "norway": "Norway (start)",
+      "norway": "Oslo, Norway",
       "sweden": "Stockholm, Sweden",
       "denmark": "Copenhagen, Denmark",
       "amsterdam": "Amsterdam, the Netherlands",
