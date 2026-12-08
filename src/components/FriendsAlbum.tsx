@@ -38,6 +38,9 @@ export type FriendsText = {
 
 const route = flightPath();
 
+/** Full scenes are JPG/WebP; cut-out figures on a transparent background are PNG. */
+const isScene = (src: string) => /\.(jpe?g|webp)$/i.test(src);
+
 // Flying Tsippo on the route, in stage units
 const BIRD_W = 128;
 const BIRD_H = (BIRD_W * 300) / 360;
@@ -303,7 +306,8 @@ export default function FriendsAlbum({ t }: { t: FriendsText }) {
                           alt={item.alt}
                           fill
                           sizes="(max-width: 820px) 80vw, 420px"
-                          className="postcard-picture"
+                          // a full scene (photo/JPG) fills the card; a cut-out figure (PNG) floats on the colour
+                          className={`postcard-picture${isScene(image) ? " is-scene" : ""}`}
                         />
                       ) : (
                         // no drawing yet: Tsippo's sketch on a watercolour wash

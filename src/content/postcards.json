@@ -2,10 +2,17 @@
   "cards": {
     "sweden": "/images/postcards/cards/sweden.png",
     "denmark": "/images/postcards/cards/denmark.png",
+    "amsterdam": "/images/postcards/cards/amsterdam.jpg",
     "london": "/images/postcards/cards/london.png",
     "berlin": "/images/postcards/cards/berlin.png",
     "vienna": "/images/postcards/cards/vienna.png",
+    "budapest": "/images/postcards/cards/budapest.jpg",
+    "greece": "/images/postcards/cards/greece.jpg",
     "rome": "/images/postcards/cards/rome.png",
-    "sevilla": "/images/postcards/cards/sevilla.png"
+    "switzerland": "/images/postcards/cards/switzerland.jpg",
+    "paris": "/images/postcards/cards/paris.jpg",
+    "portugal": "/images/postcards/cards/portugal.jpg",
+    "sevilla": "/images/postcards/cards/sevilla.png",
+    "tarifa": "/images/postcards/cards/tarifa.jpg"
   }
 }

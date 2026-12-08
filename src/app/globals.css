@@ -573,6 +573,10 @@ body {
   padding: 5% 5% 12%;
   transition: transform 0.4s;
 }
+.postcard-picture.is-scene {
+  object-fit: cover;
+  padding: 0;
+}
 .postcard-slot:hover .postcard-front .postcard-picture {
   transform: scale(1.05) rotate(-1.5deg);
 }
