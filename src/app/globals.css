@@ -476,13 +476,7 @@ body {
   cursor: pointer;
   outline: none;
 }
-.album-pin-link .album-pin {
-  transition: scale 0.2s;
-}
-.album-pin-link:hover .album-pin,
-.album-pin-link:focus-visible .album-pin {
-  scale: 1.25;
-}
+/* no hover effect on the pins; only a ring for keyboard users */
 .album-pin-link:focus-visible .pin-dot {
   stroke: var(--ink);
   stroke-width: 6;
@@ -873,10 +867,6 @@ body {
     scale: 2.2;
     transform-box: fill-box;
     transform-origin: center;
-  }
-  .album-pin-link:hover .album-pin,
-  .album-pin-link:focus-visible .album-pin {
-    scale: 1;
   }
   .postcard-row {
     gap: 18px;
