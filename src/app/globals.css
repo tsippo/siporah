@@ -463,6 +463,9 @@ body {
   font: 700 16px var(--sans);
   text-anchor: middle;
 }
+.pin-num.is-start {
+  font-size: 17px;
+}
 @keyframes pulse {
   from { transform: scale(1); opacity: 0.4; }
   to { transform: scale(2.4); opacity: 0; }

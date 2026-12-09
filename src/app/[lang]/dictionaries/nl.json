@@ -27,12 +27,6 @@
     "flipHint": "Draai om",
     "signoff": "Liefs, Tsippo",
     "items": {
-      "norway": {
-        "caption": "Noorwegen, hier begint het!",
-        "greeting": "Groetjes uit Noorwegen!",
-        "text": "Hier begint mijn reis! De winter komt eraan, dus vlieg ik met mijn familie naar het zuiden. Camera om, rugzak op: daar ga ik!",
-        "alt": "Tsippo in Noorwegen, klaar om te vertrekken"
-      },
       "sweden": {
         "caption": "Stockholm",
         "greeting": "Groetjes uit Zweden.",
@@ -120,7 +114,7 @@
     },
     "mapAlt": "Een geschilderde kaart van Europa met bekende gebouwen, zoals de Big Ben, de Eiffeltoren en het Colosseum",
     "stops": {
-      "norway": "Oslo, Noorwegen",
+      "norway": "Noorwegen: hier begint de reis",
       "sweden": "Stockholm, Zweden",
       "denmark": "Kopenhagen, Denemarken",
       "amsterdam": "Amsterdam, Nederland",
