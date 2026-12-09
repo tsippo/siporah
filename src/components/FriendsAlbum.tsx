@@ -225,9 +225,9 @@ export default function FriendsAlbum({ t }: { t: FriendsText }) {
               // the starting point gets a star instead of a number
               const mark = i === 0 ? "★" : String(i);
               const name = i === 0 ? t.stops[s.id] : `${i}. ${t.stops[s.id]}`;
+              // no hover tooltip: the name is only read out by screen readers
               const pin = (
                 <>
-                  <title>{name}</title>
                   <circle className="pin-pulse" r={18} />
                   <circle className="pin-dot" r={15} />
                   <text className={`pin-num${i === 0 ? " is-start" : ""}`} y={5.5} aria-hidden="true">
@@ -248,7 +248,13 @@ export default function FriendsAlbum({ t }: { t: FriendsText }) {
                   </g>
                 </a>
               ) : (
-                <g key={s.id} className="album-pin" transform={`translate(${s.x} ${s.y})`}>
+                <g
+                  key={s.id}
+                  className="album-pin"
+                  transform={`translate(${s.x} ${s.y})`}
+                  role="img"
+                  aria-label={name}
+                >
                   {pin}
                 </g>
               );
