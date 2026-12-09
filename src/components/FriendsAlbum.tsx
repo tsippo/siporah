@@ -222,13 +222,16 @@ export default function FriendsAlbum({ t }: { t: FriendsText }) {
             {/* every pin links to its postcard in the row below */}
             {stops.map((s, i) => {
               const card = postcardFor(s.id);
+              // the starting point gets a star instead of a number
+              const mark = i === 0 ? "★" : String(i);
+              const name = i === 0 ? t.stops[s.id] : `${i}. ${t.stops[s.id]}`;
               const pin = (
                 <>
-                  <title>{`${i + 1}. ${t.stops[s.id]}`}</title>
+                  <title>{name}</title>
                   <circle className="pin-pulse" r={18} />
                   <circle className="pin-dot" r={15} />
-                  <text className="pin-num" y={5.5} aria-hidden="true">
-                    {i + 1}
+                  <text className={`pin-num${i === 0 ? " is-start" : ""}`} y={5.5} aria-hidden="true">
+                    {mark}
                   </text>
                 </>
               );
@@ -237,7 +240,7 @@ export default function FriendsAlbum({ t }: { t: FriendsText }) {
                   key={s.id}
                   href={`#postcard-${card}`}
                   className="album-pin-link"
-                  aria-label={`${i + 1}. ${t.stops[s.id]}`}
+                  aria-label={name}
                   onClick={(e) => onPin(e, card)}
                 >
                   <g className="album-pin" transform={`translate(${s.x} ${s.y})`}>

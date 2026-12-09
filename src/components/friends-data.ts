@@ -46,12 +46,15 @@ export const stops: Stop[] = [
   { id: "merjaZerga", x: 290, y: 862 }, // Merja Zerga lagoon, Morocco: his family
 ];
 
-/** 1-based number of a stop on the route (shown on its pin). */
-export const stopNumber = (id: StopId) => stops.findIndex((s) => s.id === id) + 1;
+/**
+ * Number of a stop on the route, shown on its pin and postcard. The starting
+ * point (Norway) is 0 and gets a start marker; the first destination is 1.
+ */
+export const stopNumber = (id: StopId) => stops.findIndex((s) => s.id === id);
 
-/** The stops that have a postcard, in travel order (all but the final arrival). */
+/** The stops that have a postcard, in travel order: from the first destination
+ *  (Stockholm) on. Norway is the starting point and has no card. */
 export const POSTCARD_STOPS = [
-  "norway",
   "sweden",
   "denmark",
   "amsterdam",
@@ -72,7 +75,6 @@ export type PostcardId = (typeof POSTCARD_STOPS)[number];
 
 /** Background colour behind each postcard picture. */
 export const POSTCARD_TINT: Record<PostcardId, string> = {
-  norway: "#e3ecf6",
   sweden: "#dcefee",
   denmark: "#fbe6d4",
   amsterdam: "#fdf0cf",
@@ -89,7 +91,8 @@ export const POSTCARD_TINT: Record<PostcardId, string> = {
   tarifa: "#fbebd2",
 };
 
-/** The postcard that belongs to a stop (the last stop shares Tarifa's card). */
+/** The postcard that belongs to a stop (the last stop shares Tarifa's card;
+ *  the starting point, Norway, has none). */
 export const postcardFor = (id: StopId): PostcardId | null =>
   id === "merjaZerga"
     ? "tarifa"

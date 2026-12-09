@@ -70,10 +70,13 @@ describe("photo album: route and postcards", () => {
     }
   });
 
-  it("has a postcard for every stop, starting with Norway, in travel order", () => {
-    expect(POSTCARD_STOPS[0]).toBe("norway"); // postcard 1: where he starts
-    expect(POSTCARD_STOPS).toHaveLength(15);
-    for (const s of stops) expect(postcardFor(s.id), s.id).not.toBeNull();
+  it("has a postcard from the first destination (Stockholm) on, in travel order", () => {
+    expect(postcardFor("norway")).toBeNull(); // the starting point has no card
+    expect(POSTCARD_STOPS[0]).toBe("sweden");
+    expect(stopNumber("norway")).toBe(0); // start marker on the map
+    expect(stopNumber("sweden")).toBe(1); // first destination = postcard 1
+    expect(POSTCARD_STOPS).toHaveLength(14);
+    for (const s of stops.slice(1)) expect(postcardFor(s.id), s.id).not.toBeNull();
     // cards follow the route order
     const order = POSTCARD_STOPS.map((id) => stopNumber(id));
     expect([...order].sort((a, b) => a - b)).toEqual(order);
