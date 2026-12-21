@@ -79,8 +79,12 @@ The live site must already be on Vercel.
 
 Tips:
 - Verander je een tekst in het Nederlands, vergeet dan de Engelse versie niet.
-- Foto's: kies een bestand met **Choose file**. Omslag rechtop (ongeveer 2:3),
-  jouw foto rechtop (ongeveer 3:4).
+- Foto's: kies een bestand met **Choose file**. Omslag rechtop (ongeveer 3:4),
+  jouw foto rechtop (ongeveer 3:4), ansichtkaarten liggend.
+- **Maak foto's eerst klein**, anders lukt het bewaren niet (foutmelding 499):
+  een JPG onder 1 MB, ongeveer 1500 pixels breed. Op een Mac: open de foto in
+  **Voorvertoning** → **Extra → Pas grootte aan** → breedte **1500** → **Archief →
+  Exporteer** → **JPEG**. Bewaar daarna één of twee foto's tegelijk.
 - Iets misgegaan? Geen zorgen: elke wijziging wordt bewaard en kan teruggezet worden.
 - Zie je ineens **Create pull request**, of staat je wijziging na een paar minuten nog
   niet op de website? Dan staat het menuutje linksboven waarschijnlijk niet op **main**.

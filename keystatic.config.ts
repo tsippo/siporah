@@ -107,6 +107,11 @@ const texts = (lang: "nl" | "en", name: string) =>
     schema: textsSchema,
   });
 
+/** Added to every picture field: big files make saving fail (error 499). */
+const SIZE_TIP =
+  " Use a JPG under 1 MB, about 1500 pixels wide. Bigger files can make saving fail. " +
+  "On a Mac: open the picture in Preview → Tools → Adjust Size → width 1500 → File → Export → JPEG.";
+
 // ---------------------------------------------------------------------------
 // Book editions and the author photo
 // ---------------------------------------------------------------------------
@@ -124,7 +129,7 @@ const edition = (name: string) =>
       }),
       cover: fields.image({
         label: "Cover",
-        description: "Upright image, about 3:4 (e.g. 1200 × 1600 pixels).",
+        description: "Upright image, about 3:4." + SIZE_TIP,
         directory: "public/images/covers",
         publicPath: "/images/covers/",
       }),
@@ -159,7 +164,8 @@ export default config({
               fields.image({
                 label: nl.friends.stops[id] || id,
                 description:
-                  "Landscape picture for the front of this postcard (e.g. 1200 × 800). Leave empty to show a placeholder. The texts are under Texts → Home – photo album → Items.",
+                  "Landscape picture for the front of this postcard. Leave empty to show a placeholder. The texts are under Texts → Home – photo album → Items." +
+                  SIZE_TIP,
                 // stored as public/images/postcards/cards/<stop>.<ext>
                 directory: "public/images/postcards",
                 publicPath: "/images/postcards/",
@@ -177,7 +183,7 @@ export default config({
       schema: {
         authorPhoto: fields.image({
           label: "Author photo (Who am I? page)",
-          description: "Upright photo, about 3:4. Leave empty to show the placeholder.",
+          description: "Upright photo, about 3:4. Leave empty to show the placeholder." + SIZE_TIP,
           directory: "public/images/author",
           publicPath: "/images/author/",
         }),
