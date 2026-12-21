@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import nl from "@/app/[lang]/dictionaries/nl.json";
-import en from "@/app/[lang]/dictionaries/en.json";
+import { rawEn as en, rawNl as nl } from "../../test/texts";
 import book from "@/content/book.json";
 import cms, { textsSchema } from "../../keystatic.config";
 

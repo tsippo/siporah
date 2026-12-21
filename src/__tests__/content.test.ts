@@ -1,8 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import nl from "@/app/[lang]/dictionaries/nl.json";
-import en from "@/app/[lang]/dictionaries/en.json";
+import { en, nl } from "../../test/texts";
 import {
   flightPath,
   POSTCARD_STOPS,
@@ -87,7 +86,8 @@ describe("photo album: route and postcards", () => {
     for (const dict of [nl, en]) {
       const item = dict.friends.items[id];
       expect(item, `missing text for ${id}`).toBeDefined();
-      expect(item.caption && item.greeting && item.text && item.alt).toBeTruthy();
+      // the greeting may be left empty by the author; the rest is needed
+      expect(item.caption && item.text && item.alt).toBeTruthy();
     }
   });
 

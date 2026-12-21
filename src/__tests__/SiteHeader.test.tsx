@@ -1,8 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import SiteHeader from "@/components/SiteHeader";
-import nl from "@/app/[lang]/dictionaries/nl.json";
-import en from "@/app/[lang]/dictionaries/en.json";
+import { en, nl } from "../../test/texts";
 
 describe("SiteHeader", () => {
   it("links to the pages in the current language", () => {
