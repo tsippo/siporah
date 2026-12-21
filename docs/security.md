@@ -13,7 +13,9 @@
   CSP only adds GitHub and the editor's font.
 - **External links** (Amazon, Instagram) open with `noopener noreferrer`.
 - **Automatic checks** on every pull request (`.github/workflows/checks.yml`): known
-  vulnerabilities (`npm audit`), lint, types, tests, build.
+  vulnerabilities (`npm audit`), lint, types, tests, build. They don't run on the
+  author's saves from the editor (Vercel builds and checks those), so she never gets
+  technical emails; you can start them by hand under Actions → Checks → Run workflow.
 - **Dependabot** (`.github/dependabot.yml`) proposes package updates weekly and
   security fixes immediately.
 - **Tests** (`src/__tests__/security.test.ts`) fail if a header is removed or weakened.

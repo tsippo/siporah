@@ -1,9 +1,12 @@
 name: Checks
 
+# Runs on pull requests (code changes), not on every push to main: the author's
+# saves from the content editor are pushes to main, and a failing check would
+# email her technical messages. Vercel still builds and checks every save.
+# Can also be started by hand from the Actions tab.
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 # least privilege: this workflow only reads the code
 permissions:
