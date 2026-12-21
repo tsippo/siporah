@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "title": "",
+    "description": ""
+  },
+  "nav": {
+    "adventures": "",
+    "about": "",
+    "switchLabel": "",
+    "buy": ""
+  },
+  "hero": {
+    "titleTop": "",
+    "titleBottom": "",
+    "line1": "",
+    "line2": "",
+    "cta": "",
+    "birdAlt": "",
+    "pigeonAlt": "",
+    "worldAlt": ""
+  },
+  "friends": {
+    "eyebrow": "",
+    "title": "",
+    "intro": "",
+    "hint": "",
+    "flipHint": "",
+    "signoff": "",
+    "items": {
+      "sweden": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "denmark": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "amsterdam": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "london": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "berlin": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "vienna": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "budapest": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "greece": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "rome": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "switzerland": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "paris": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "portugal": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "sevilla": {
+        "caption": "",
+        "greeting": "",
+        "text": "",
+        "alt": ""
+      },
+      "tarifa": {
+        "caption": "",
+        "text": "",
+        "alt": "",
+        "greeting": ""
+      }
+    },
+    "mapAlt": "",
+    "stops": {
+      "norway": "",
+      "sweden": "",
+      "denmark": "",
+      "amsterdam": "",
+      "london": "",
+      "berlin": "",
+      "vienna": "",
+      "budapest": "",
+      "greece": "",
+      "rome": "",
+      "switzerland": "",
+      "paris": "",
+      "portugal": "",
+      "sevilla": "",
+      "tarifa": "",
+      "merjaZerga": ""
+    },
+    "prev": "",
+    "next": "",
+    "to": ""
+  },
+  "about": {
+    "metaTitle": "",
+    "eyebrow": "",
+    "title": "",
+    "lead": "",
+    "photoPlaceholder": "",
+    "photoAlt": "",
+    "photoCaption": "",
+    "body": [
+      ""
+    ],
+    "factsTitle": "",
+    "facts": [
+      {
+        "label": "",
+        "text": ""
+      }
+    ],
+    "signoff": "",
+    "cta": "",
+    "buy": ""
+  },
+  "footer": {
+    "tagline": "",
+    "exploreTitle": "",
+    "contactTitle": "",
+    "email": "",
+    "instagram": "",
+    "instagramLabel": "",
+    "qrAlt": "",
+    "copyright": "",
+    "madeWith": "",
+    "backToTop": "",
+    "credit": "",
+    "privacy": ""
+  },
+  "book": {
+    "eyebrow": "",
+    "title": "",
+    "text": "",
+    "coverAlt": "",
+    "pass": "",
+    "airline": "",
+    "passengerLabel": "",
+    "passenger": "",
+    "fromLabel": "",
+    "from": "",
+    "toLabel": "",
+    "to": "",
+    "gateLabel": "",
+    "gate": "",
+    "seatLabel": "",
+    "seat": "",
+    "cta": "",
+    "gift": "",
+    "bonVoyage": "",
+    "opening": ""
+  },
+  "floatingBuy": "",
+  "shop": {
+    "metaTitle": "",
+    "eyebrow": "",
+    "title": "",
+    "lead": "",
+    "gift": "",
+    "newTab": "",
+    "soon": "",
+    "editions": {
+      "nl": {
+        "language": "",
+        "edition": "",
+        "cta": "",
+        "coverAlt": ""
+      },
+      "en": {
+        "language": "",
+        "edition": "",
+        "cta": "",
+        "coverAlt": ""
+      }
+    },
+    "books": {
+      "compass": {
+        "name": "",
+        "nl": {
+          "text": ""
+        },
+        "en": {
+          "text": ""
+        }
+      },
+      "quest": {
+        "name": "",
+        "nl": {
+          "text": ""
+        },
+        "en": {
+          "text": ""
+        }
+      }
+    }
+  },
+  "notFound": {
+    "metaTitle": "",
+    "code": "",
+    "title": "",
+    "text": "",
+    "home": "",
+    "adventures": ""
+  },
+  "splash": "",
+  "privacy": {
+    "metaTitle": "",
+    "metaDescription": "",
+    "eyebrow": "",
+    "title": "",
+    "lead": "",
+    "updated": "",
+    "sections": [
+      {
+        "title": "",
+        "body": [
+          ""
+        ]
+      }
+    ],
+    "contact": ""
+  }
+}

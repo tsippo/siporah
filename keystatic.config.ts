@@ -1,6 +1,8 @@
 import { config, fields, singleton } from "@keystatic/core";
 import type { ComponentSchema } from "@keystatic/core";
-import nl from "./src/app/[lang]/dictionaries/nl.json";
+import rawNl from "./src/app/[lang]/dictionaries/nl.json";
+import { fillTexts } from "./src/app/[lang]/dictionaries";
+import shape from "./src/lib/text-shape.json";
 import { POSTCARD_STOPS } from "./src/components/friends-data";
 
 /**
@@ -44,11 +46,16 @@ const label = (key: string) =>
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/^./, (c) => c.toUpperCase());
 
+/** Text slots that hold sentences rather than a few words. */
+const MULTILINE = new Set([
+  "description", "intro", "lead", "text", "body", "tagline", "metaDescription", "line1", "line2",
+]);
+
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
 function fieldFor(key: string, value: Json): ComponentSchema {
   if (typeof value === "string") {
-    return fields.text({ label: label(key), multiline: value.length > 70 });
+    return fields.text({ label: label(key), multiline: MULTILINE.has(key) });
   }
   if (Array.isArray(value)) {
     const element = fieldFor(key, value[0]);
@@ -79,9 +86,17 @@ function fieldFor(key: string, value: Json): ComponentSchema {
   throw new Error(`Unsupported value for "${key}" in the dictionary`);
 }
 
-/** Exported for the test that checks the schema covers every text. */
+/**
+ * Built from the fixed map of every text slot (src/lib/text-shape.json), not
+ * from the editable files: if the author empties a field in one language, the
+ * field must still exist in the editor (or saving the other language would
+ * drop it). Exported for the test that checks it covers every text.
+ */
+// Dutch texts, completed, for the labels of the picture fields below
+const nl = fillTexts(shape, rawNl);
+
 export const textsSchema = Object.fromEntries(
-  Object.entries(nl as Json as Record<string, Json>).map(([k, v]) => [k, fieldFor(k, v)]),
+  Object.entries(shape as Json as Record<string, Json>).map(([k, v]) => [k, fieldFor(k, v)]),
 );
 
 const texts = (lang: "nl" | "en", name: string) =>
@@ -142,7 +157,7 @@ export default config({
             POSTCARD_STOPS.map((id) => [
               id,
               fields.image({
-                label: nl.friends.stops[id],
+                label: nl.friends.stops[id] || id,
                 description:
                   "Landscape picture for the front of this postcard (e.g. 1200 × 800). Leave empty to show a placeholder. The texts are under Texts → Home – photo album → Items.",
                 // stored as public/images/postcards/cards/<stop>.<ext>
